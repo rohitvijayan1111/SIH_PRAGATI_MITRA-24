@@ -14,8 +14,8 @@ router.get('/forms', (req, res) => {
   // API to save a new form
   // API to save a new form
 router.post('/forms', (req, res) => {
-    const { name, clientId, apiKey, sheetId, sheetRange } = req.body;
-    
+    const { name, clientId, apiKey, sheetId} = req.body;
+    const sheetRange = "'3rd year'!B1:C100";
     const sql = 'INSERT INTO gforms (name, clientId, apiKey, sheetId, sheetRange) VALUES (?, ?, ?, ?, ?)';
     db.query(sql, [name, clientId, apiKey, sheetId, sheetRange], (err, result) => {
       if (err) {

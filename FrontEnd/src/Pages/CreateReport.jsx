@@ -100,14 +100,14 @@ const CreateReport = () => {
   const [reportName, setReportName] = useState('');
 
   const [selectedSections, setSelectedSections] = useState({
-    messageFromManagement: false,
-    curricularDesign: false,
-    researchWorks: false,
-    facultyAchievement: false,
-    studentAchievements: false,
-    financialStatements: false,
-    infrastructuralDevelopment: false,
-    extraCurricularActivities: false,
+    'Message from Management' : false,
+    'Curricular Design and Academic Performances': false,
+    'Department of IT': false,
+     'Faculty Achievement': false,
+    'Student Achievements': false,
+    'Financial Statements': false,
+    'Infrastructural Development': false,
+    'Extra Curricular Activities': false,
   });
   const [assignedUsers, setAssignedUsers] = useState({});
  const [showAssignModal, setShowAssignModal] = useState(false);
@@ -208,7 +208,7 @@ const CreateReport = () => {
           <Checkbox
             checked={selectedSections.messageFromManagement}
             onChange={handleCheckboxChange}
-            name="messageFromManagement"
+            name="Message from Management"
           />
         }
         label="Message from Management"
@@ -218,7 +218,7 @@ const CreateReport = () => {
           <Checkbox
             checked={selectedSections.curricularDesign}
             onChange={handleCheckboxChange}
-            name="curricularDesign"
+            name="Curricular Design and Academic Performances"
           />
         }
         label="Curricular Design and Academic Performances"
@@ -228,7 +228,7 @@ const CreateReport = () => {
           <Checkbox
             checked={selectedSections.ITdetails}
             onChange={handleCheckboxChange}
-            name="ITdetails"
+            name="Department of IT"
           />
         }
         label="Department of IT"
@@ -238,7 +238,7 @@ const CreateReport = () => {
           <Checkbox
             checked={selectedSections.facultyAchievement}
             onChange={handleCheckboxChange}
-            name="facultyAchievement"
+            name="Faculty Achievement"
           />
         }
         label="Faculty Achievement"
@@ -248,7 +248,7 @@ const CreateReport = () => {
           <Checkbox
             checked={selectedSections.studentAchievements}
             onChange={handleCheckboxChange}
-            name="studentAchievements"
+            name="Student Achievements"
           />
         }
         label="Student Achievements"
@@ -258,7 +258,7 @@ const CreateReport = () => {
           <Checkbox
             checked={selectedSections.financialStatements}
             onChange={handleCheckboxChange}
-            name="financialStatements"
+            name="Financial Statements"
           />
         }
         label="Financial Statements"
@@ -268,7 +268,7 @@ const CreateReport = () => {
           <Checkbox
             checked={selectedSections.infrastructuralDevelopment}
             onChange={handleCheckboxChange}
-            name="infrastructuralDevelopment"
+            name="Infrastructural Development"
           />
         }
         label="Infrastructural Development"
@@ -278,7 +278,7 @@ const CreateReport = () => {
           <Checkbox
             checked={selectedSections.extraCurricularActivities}
             onChange={handleCheckboxChange}
-            name="extraCurricularActivities"
+            name="Extra Curricular Activities"
           />
         }
         label="Extra Curricular Activities"

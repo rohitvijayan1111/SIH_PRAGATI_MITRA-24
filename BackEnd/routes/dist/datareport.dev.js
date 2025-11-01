@@ -744,7 +744,7 @@ function summarizeData(data) {
           dataString = JSON.stringify(data, null, 2); // Pretty print for better readability
 
           _context2.next = 4;
-          return regeneratorRuntime.awrap(geminiModel.generateContent("\n      Analyze the following placement data and provide a structured summary:\n\n      Key Focus Areas:\n      - Overall placement statistics\n      - Department-wise performance\n      - Notable trends and insights\n      - Placement percentage distribution\n\n      Formatting Guidelines:\n      - Use clear, concise language\n      - Highlight key metrics\n      - Avoid generic phrases\n      - Present actionable insights\n\n      Data to Analyze:\n      ".concat(dataString, "\n    ")));
+          return regeneratorRuntime.awrap(geminiModel.generateContent("\n        Analysis Request: Provide a comprehensive textual insight into the following data\n    \n        Communication Principles:\n        - Write in a professional, academic tone\n        - Use natural, conversational language\n        - Emphasize meaningful interpretations\n        - Avoid technical jargon\n        - Ensure readability and engagement\n    \n        Structural Guidelines:\n        - Compose 3-5 well-structured paragraphs\n        - First paragraph: Broad context and overview\n        - Subsequent paragraphs: Detailed insights and implications\n        - Use standard text formatting (NO MARKDOWN)\n        - Explicitly AVOID using:\n          * Double asterisks (**)\n          * Any text bolding or markdown formatting\n          * Bullet points or list markers\n    \n        Insight Generation Criteria:\n        - Quantitative analysis of key metrics\n        - Contextual interpretation of trends\n        - Potential strategic implications\n        - Forward-looking perspective\n    \n        Tone and Style:\n        - Academic yet accessible\n        - Objective and data-driven\n        - Narrative-driven explanation\n        - Highlight significance beyond raw numbers\n    \n        Data Context:\n        ".concat(dataString, "\n    \n        Special Instructions:\n        - Treat this as a professional narrative report\n        - Focus on storytelling through data\n        - Translate numbers into meaningful insights\n        - Demonstrate analytical depth and institutional understanding\n    ")));
 
         case 4:
           result = _context2.sent;
@@ -793,7 +793,7 @@ function generateIntroduction(data) {
           dataString = JSON.stringify(data, null, 2); // Pretty print for better readability
 
           _context3.next = 4;
-          return regeneratorRuntime.awrap(geminiModel.generateContent("\n      Based on the following placement data, generate an engaging introduction that summarizes the overall context and highlights key aspects:\n\n      Data:\n      ".concat(dataString, "\n\n      The introduction should be concise, engaging, and provide a clear overview of the placement statistics and trends.\n    ")));
+          return regeneratorRuntime.awrap(geminiModel.generateContent("\n        Context: You are an academic data analyst writing an introduction for a college report.\n  \n        Objective: Craft a professional, engaging introduction that:\n        - Provides a holistic overview of the data\n        - Highlights key insights and trends\n        - Uses a narrative, human-centric approach\n        - Demonstrates the significance of the data\n  \n        Data Overview:\n        ".concat(dataString, "\n  \n        Writing Guidelines:\n        - Use clear, professional language\n        - Avoid technical jargon\n        - Focus on meaningful interpretations\n        - Create a story around the numbers\n        - Emphasize the impact and potential of the findings\n  \n        Expected Output:\n        A concise, compelling paragraph that transforms raw data into a meaningful narrative about institutional performance and potential.\n      ")));
 
         case 4:
           result = _context3.sent;
@@ -862,7 +862,7 @@ router.post('/create-report', function _callee3(req, res) {
           _context5.prev = 5;
           formattedDeadline = deadline ? new Date(deadline).toISOString().slice(0, 19).replace('T', ' ') : null; // Insert main report
 
-          insertReportQuery = "\n      INSERT INTO reports \n      (name, created_by, sections, assigned_users, deadline, status) \n      VALUES (?, ?, ?, ?, ?, 'Draft')\n    ";
+          insertReportQuery = "\n        INSERT INTO reports \n        (name, created_by, sections, assigned_users, deadline, status) \n        VALUES (?, ?, ?, ?, ?, 'Draft')\n      ";
           _context5.next = 10;
           return regeneratorRuntime.awrap(query(insertReportQuery, [name, createdBy, JSON.stringify(sections), JSON.stringify(assignedUsers), formattedDeadline]));
 
@@ -886,7 +886,7 @@ router.post('/create-report', function _callee3(req, res) {
                 switch (_context4.prev = _context4.next) {
                   case 0:
                     assignedUser = assignedUsers[section] || null;
-                    insertSectionQuery = "\n        INSERT INTO report_sections \n        (report_id, section_name, assigned_to) \n        VALUES (?, ?, ?)\n      ";
+                    insertSectionQuery = "\n          INSERT INTO report_sections \n          (report_id, section_name, assigned_to) \n          VALUES (?, ?, ?)\n        ";
                     _context4.next = 4;
                     return regeneratorRuntime.awrap(query(insertSectionQuery, [reportId, section, assignedUser]));
 
@@ -1038,7 +1038,7 @@ router.post('/section-details', function _callee5(req, res) {
 
           console.log(existingEntry[0].id); // Update existing entry
 
-          updateQuery = "\n        UPDATE report_section_details \n        SET \n          introduction = ?, \n          data = ?, \n          summary = ?, \n          graph_data = ?,\n          youtube_url=?, \n          version = version + 1,  -- Increment the version number\n          is_latest = 1          -- Mark the previous version as not latest\n        WHERE id = ?\n      ";
+          updateQuery = "\n          UPDATE report_section_details \n          SET \n            introduction = ?, \n            data = ?, \n            summary = ?, \n            graph_data = ?,\n            youtube_url=?, \n            version = version + 1,  -- Increment the version number\n            is_latest = 1          -- Mark the previous version as not latest\n          WHERE id = ?\n        ";
           _context7.next = 11;
           return regeneratorRuntime.awrap(query(updateQuery, [introduction, JSON.stringify(data), summary, JSON.stringify(graphData), youtubeUrl, existingEntry[0].id]));
 
@@ -1047,7 +1047,7 @@ router.post('/section-details', function _callee5(req, res) {
           newVersion = existingEntry[0].version + 1; // Increment version number for version history
 
           _context7.next = 14;
-          return regeneratorRuntime.awrap(query("INSERT INTO report_section_versions \n        (report_section_id, version_number, content, updated_by, is_latest) \n        VALUES (?, ?, ?, ?, ?)", [existingEntry[0].id, newVersion, JSON.stringify({
+          return regeneratorRuntime.awrap(query("INSERT INTO report_section_versions \n          (report_section_id, version_number, content, updated_by, is_latest) \n          VALUES (?, ?, ?, ?, ?)", [existingEntry[0].id, newVersion, JSON.stringify({
             introduction: introduction,
             data: data,
             summary: summary,
@@ -1065,7 +1065,7 @@ router.post('/section-details', function _callee5(req, res) {
 
         case 17:
           // Insert new entry
-          insertQuery = "\n        INSERT INTO report_section_details \n(report_id, section_name, subsection_name, introduction, data, summary, graph_data, version, is_latest, youtube_url, created_by) \nVALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?)\n\n      ";
+          insertQuery = "\n          INSERT INTO report_section_details \n  (report_id, section_name, subsection_name, introduction, data, summary, graph_data, version, is_latest, youtube_url, created_by) \n  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?,?)\n\n        ";
           _context7.next = 20;
           return regeneratorRuntime.awrap(query(insertQuery, [reportId, sectionName, subsectionName, introduction, JSON.stringify(data), // Save initial content
           summary, JSON.stringify(graphData), 1, // Initial version
@@ -1078,7 +1078,7 @@ router.post('/section-details', function _callee5(req, res) {
           reportSectionId = insertResult.insertId; // Insert into version history
 
           _context7.next = 24;
-          return regeneratorRuntime.awrap(query("INSERT INTO report_section_versions \n        (report_section_id, version_number, content, updated_by, is_latest) \n        VALUES (?, ?, ?, ?, ?)", [reportSectionId, 1, JSON.stringify({
+          return regeneratorRuntime.awrap(query("INSERT INTO report_section_versions \n          (report_section_id, version_number, content, updated_by, is_latest) \n          VALUES (?, ?, ?, ?, ?)", [reportSectionId, 1, JSON.stringify({
             introduction: introduction,
             data: data,
             summary: summary,
@@ -1123,7 +1123,7 @@ router.get('/section-versions', function _callee6(req, res) {
           console.log();
           _context8.prev = 3;
           _context8.next = 6;
-          return regeneratorRuntime.awrap(query("SELECT version_number, content, updated_by, updated_at \n       FROM report_section_versions \n       WHERE report_section_id = ? \n       ORDER BY version_number DESC", [reportSectionDetailId]));
+          return regeneratorRuntime.awrap(query("SELECT version_number, content, updated_by, updated_at \n        FROM report_section_versions \n        WHERE report_section_id = ? \n        ORDER BY version_number DESC", [reportSectionDetailId]));
 
         case 6:
           versions = _context8.sent;
@@ -1161,7 +1161,7 @@ router.get('/section-details', function _callee7(req, res) {
           _req$query = req.query, reportId = _req$query.reportId, sectionName = _req$query.sectionName, subsectionName = _req$query.subsectionName;
           _context9.prev = 2;
           _context9.next = 5;
-          return regeneratorRuntime.awrap(query("SELECT * FROM report_section_details \n      WHERE report_id = ? AND section_name = ? AND subsection_name = ? AND is_latest = 1", [reportId, sectionName, subsectionName]));
+          return regeneratorRuntime.awrap(query("SELECT * FROM report_section_details \n        WHERE report_id = ? AND section_name = ? AND subsection_name = ? AND is_latest = 1", [reportId, sectionName, subsectionName]));
 
         case 5:
           details = _context9.sent;
@@ -1178,7 +1178,7 @@ router.get('/section-details', function _callee7(req, res) {
 
         case 8:
           _context9.next = 10;
-          return regeneratorRuntime.awrap(query("SELECT version_number, content, updated_by, updated_at \n       FROM report_section_versions \n       WHERE report_section_id = ? \n       ORDER BY version_number DESC", [details[0].id]));
+          return regeneratorRuntime.awrap(query("SELECT version_number, content, updated_by, updated_at \n        FROM report_section_versions \n        WHERE report_section_id = ? \n        ORDER BY version_number DESC", [details[0].id]));
 
         case 10:
           versionHistory = _context9.sent;
@@ -1235,7 +1235,7 @@ router.get('/section-details/versions', function _callee8(req, res) {
           _req$query2 = req.query, reportId = _req$query2.reportId, sectionName = _req$query2.sectionName, subsectionName = _req$query2.subsectionName;
           _context10.prev = 1;
           _context10.next = 4;
-          return regeneratorRuntime.awrap(query("SELECT id, version, created_at, created_by, is_latest \n       FROM report_section_details \n       WHERE report_id = ? AND section_name = ? AND subsection_name = ? \n       ORDER BY version DESC", [reportId, sectionName, subsectionName]));
+          return regeneratorRuntime.awrap(query("SELECT id, version, created_at, created_by, is_latest \n        FROM report_section_details \n        WHERE report_id = ? AND section_name = ? AND subsection_name = ? \n        ORDER BY version DESC", [reportId, sectionName, subsectionName]));
 
         case 4:
           versions = _context10.sent;
@@ -1416,7 +1416,7 @@ router.post('/upload-images', upload.array('images'), function _callee11(req, re
 
         case 12:
           _context14.next = 14;
-          return regeneratorRuntime.awrap(query("SELECT image_url, description FROM report_section_images \n       WHERE report_section_detail_id = ?", [reportSectionDetailId]));
+          return regeneratorRuntime.awrap(query("SELECT image_url, description FROM report_section_images \n        WHERE report_section_detail_id = ?", [reportSectionDetailId]));
 
         case 14:
           insertedImages = _context14.sent;
@@ -1463,7 +1463,7 @@ router.get('/section-images', function _callee12(req, res) {
         case 3:
           _context15.prev = 3;
           _context15.next = 6;
-          return regeneratorRuntime.awrap(query("SELECT image_url, description \n       FROM report_section_images \n       WHERE report_section_detail_id = ?", [reportSectionDetailId]));
+          return regeneratorRuntime.awrap(query("SELECT image_url, description \n        FROM report_section_images \n        WHERE report_section_detail_id = ?", [reportSectionDetailId]));
 
         case 6:
           images = _context15.sent;
@@ -1622,7 +1622,7 @@ router.post('/create-chat', function _callee14(req, res) {
           _req$body5 = req.body, reportId = _req$body5.reportId, reportSectionDetailId = _req$body5.reportSectionDetailId, sectionName = _req$body5.sectionName, subsectionName = _req$body5.subsectionName, _req$body5$messageTyp = _req$body5.messageType, messageType = _req$body5$messageTyp === void 0 ? 'general' : _req$body5$messageTyp;
           _context17.prev = 1;
           // First, create a new section chat entry
-          createChatQuery = "\n      INSERT INTO report_section_chats \n      (report_id, report_section_detail_id, section_name, subsection_name, message_type) \n      VALUES (?, ?, ?, ?, ?)\n    ";
+          createChatQuery = "\n        INSERT INTO report_section_chats \n        (report_id, report_section_detail_id, section_name, subsection_name, message_type) \n        VALUES (?, ?, ?, ?, ?)\n      ";
           _context17.next = 5;
           return regeneratorRuntime.awrap(query(createChatQuery, [reportId, reportSectionDetailId, sectionName, subsectionName, messageType]));
 
@@ -1662,7 +1662,7 @@ router.post('/send', function _callee15(req, res) {
           _req$body6 = req.body, reportId = _req$body6.reportId, reportSectionDetailId = _req$body6.reportSectionDetailId, sectionName = _req$body6.sectionName, subsectionName = _req$body6.subsectionName, message = _req$body6.message, sender = _req$body6.sender, _req$body6$type = _req$body6.type, type = _req$body6$type === void 0 ? 'general' : _req$body6$type;
           _context18.prev = 1;
           // First, find or create the chat
-          findChatQuery = "\n      SELECT id FROM report_section_chats \n      WHERE report_id = ? \n      AND report_section_detail_id = ? \n      AND section_name = ? \n      AND subsection_name = ? \n      AND message_type = ?\n    ";
+          findChatQuery = "\n        SELECT id FROM report_section_chats \n        WHERE report_id = ? \n        AND report_section_detail_id = ? \n        AND section_name = ? \n        AND subsection_name = ? \n        AND message_type = ?\n      ";
           _context18.next = 5;
           return regeneratorRuntime.awrap(query(findChatQuery, [reportId, reportSectionDetailId, sectionName, subsectionName, type]));
 
@@ -1680,7 +1680,7 @@ router.post('/send', function _callee15(req, res) {
 
         case 10:
           // Create a new chat if not exists
-          createChatQuery = "\n        INSERT INTO report_section_chats \n        (report_id, report_section_detail_id, section_name, subsection_name, message_type) \n        VALUES (?, ?, ?, ?, ?)\n      ";
+          createChatQuery = "\n          INSERT INTO report_section_chats \n          (report_id, report_section_detail_id, section_name, subsection_name, message_type) \n          VALUES (?, ?, ?, ?, ?)\n        ";
           _context18.next = 13;
           return regeneratorRuntime.awrap(query(createChatQuery, [reportId, reportSectionDetailId, sectionName, subsectionName, type]));
 
@@ -1690,14 +1690,14 @@ router.post('/send', function _callee15(req, res) {
 
         case 15:
           // Insert the message
-          sendMessageQuery = "\n      INSERT INTO report_chat_messages \n      (chat_id, sender, message) \n      VALUES (?, ?, ?)\n    ";
+          sendMessageQuery = "\n        INSERT INTO report_chat_messages \n        (chat_id, sender, message) \n        VALUES (?, ?, ?)\n      ";
           _context18.next = 18;
           return regeneratorRuntime.awrap(query(sendMessageQuery, [chatId, sender, message]));
 
         case 18:
           messageResult = _context18.sent;
           // Retrieve the inserted message
-          retrieveMessageQuery = "\n      SELECT * FROM report_chat_messages \n      WHERE id = ?\n    ";
+          retrieveMessageQuery = "\n        SELECT * FROM report_chat_messages \n        WHERE id = ?\n      ";
           _context18.next = 22;
           return regeneratorRuntime.awrap(query(retrieveMessageQuery, [messageResult.insertId]));
 
@@ -1738,7 +1738,7 @@ router.get('/messages', function _callee16(req, res) {
           _req$query3 = req.query, reportId = _req$query3.reportId, sectionName = _req$query3.sectionName, subsectionName = _req$query3.subsectionName, _req$query3$messageTy = _req$query3.messageType, messageType = _req$query3$messageTy === void 0 ? 'general' : _req$query3$messageTy;
           _context19.prev = 1;
           // Retrieve all chats for the subsection with the specified message type
-          retrieveChatsQuery = "\n      SELECT \n        rsc.id AS chat_id,\n        rsc.message_type,\n        rcm.*\n      FROM report_section_chats rsc\n      LEFT JOIN report_chat_messages rcm ON rsc.id = rcm.chat_id\n      WHERE rsc.report_id = ? \n      AND rsc.section_name = ? \n      AND rsc.subsection_name = ? \n      AND rsc.message_type = ?\n      ORDER BY rcm.timestamp ASC\n    ";
+          retrieveChatsQuery = "\n        SELECT \n          rsc.id AS chat_id,\n          rsc.message_type,\n          rcm.*\n        FROM report_section_chats rsc\n        LEFT JOIN report_chat_messages rcm ON rsc.id = rcm.chat_id\n        WHERE rsc.report_id = ? \n        AND rsc.section_name = ? \n        AND rsc.subsection_name = ? \n        AND rsc.message_type = ?\n        ORDER BY rcm.timestamp ASC\n      ";
           _context19.next = 5;
           return regeneratorRuntime.awrap(query(retrieveChatsQuery, [reportId, sectionName, subsectionName, messageType]));
 
@@ -1811,7 +1811,7 @@ router.patch('/message-status', function _callee17(req, res) {
         case 0:
           _req$body7 = req.body, messageId = _req$body7.messageId, status = _req$body7.status;
           _context20.prev = 1;
-          updateStatusQuery = "\n      UPDATE report_chat_messages \n      SET status = ? \n      WHERE id = ?\n    ";
+          updateStatusQuery = "\n        UPDATE report_chat_messages \n        SET status = ? \n        WHERE id = ?\n      ";
           _context20.next = 5;
           return regeneratorRuntime.awrap(query(updateStatusQuery, [status, messageId]));
 

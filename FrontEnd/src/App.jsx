@@ -53,6 +53,7 @@ import Faculty_Std_Analysis from "./Pages/Faculty_Std_Analysis";
 
 import GraphConfigWizard from "./Pages/GraphConfigWizard";
 import SimpleDashboardWizard from "./Pages/DashboardSettings";
+import ValidateRecords from "./Pages/ValidateRecords";
 function ScrollToTop() {
   const { pathname } = useLocation();
 
@@ -79,7 +80,7 @@ function App() {
             <Route index element={<ProtectedRoute element={DashBoard} />} />
             <Route path="settings/create-new-graph" element={<ProtectedRoute element={DashboardSettings} />} />
             <Route path="settings/create-new-graph-ai" element={<ProtectedRoute element={GraphConfigWizard} />} />
-             
+              
               <Route path="mail" element={<ProtectedRoute element={EmailNotification} />} />
               {/* <Route path="view-other-forms" element={<ViewOtherForms />} />
               <Route path="view-other-forms/new-form" element={<CreateNewForm/>} />
@@ -136,6 +137,7 @@ function App() {
                  <Route path = "faculty_Achievement/upload" element={<Faculty_AchieForm/>}/>
                  <Route path = "faculty_Achievement/details/:type" element={<Faculty_AchieDetails/>}/>
                  <Route path = "faculty_std_analysis" element={<Faculty_Std_Analysis/>}/>
+                 <Route path = "hello" element={ <ValidateRecords/> }/>
 
 
             </Route>

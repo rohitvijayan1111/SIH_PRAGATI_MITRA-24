@@ -259,45 +259,97 @@ router.post('/creategraph', async (req, res) => {
 });
 
 const COLORS = ["#8884d8", "#82ca9d", "#ffc658", "#ff8042", "#8dd1e1", "#d0ed57", "#a4de6c", "#d88884", "#c658ff", "#42aaff", "#ff6b6b", "#d6a4e1", "#83d3a2", "#82a3d8", "#c9aaf9"];
+const formatGraphData = (graphResults,type) => {
+    if (graphResults.length === 0) return [];
+    // Check if result has multiple value columns
+    const keys = Object.keys(graphResults[0]);
+    if (type!="pie" && type!="line" && keys.length > 1) {
+      // Multi-value data transformation
+      return graphResults.map(item => {
+        const [name, ...valueKeys] = keys;
+        const values = {};
+        valueKeys.forEach(key => {
+          values[key] = item[key];
+        });
+        return {
+          name: item[name],
+          values
+        };
+      });
+    }
+  
+    // Fallback to single-value format
+    return graphResults.map(item => {
+      const values = Object.values(item);
+      return {
+        name: values[0],
+        value: values[1]
+      };
+    });
+  };
 
-router.get('/getgraphs/:userId', async (req, res) => {
+  router.get('/getgraphs/:userId', async (req, res) => {
     const { userId } = req.params;
   
+    // Abbreviation helper function
+    const createAbbreviation = (name) => {
+      // If name is 10 characters or less, return as is
+      if (name.length <= 10) return { abbreviated: name, fullName: name };
+      
+      // For longer names, create an abbreviation
+      const words = name.split(/\s+/);
+      
+      // If single word, take first 3 letters and add ellipsis
+      if (words.length === 1) {
+        return {
+          abbreviated: name.substring(0, 3) + '...',
+          fullName: name
+        };
+      }
+      
+      // For multiple words, take first letter of each word
+      const abbreviated = words
+        .map(word => word[0].toUpperCase())
+        .join('');
+      
+      return {
+        abbreviated,
+        fullName: name
+      };
+    };
+  
     try {
-      // Fetch user graphs from the `user_graphs` table
       const graphs = await query('SELECT * FROM user_graphs WHERE user_id = ?', [userId]);
   
       const graphData = await Promise.all(graphs.map(async (graph) => {
         const sqlQuery = buildQueryFromConfig(graph);
         const result = await query(sqlQuery);
   
-        // Generate color settings for the graph (optional, based on your current logic)
         const colorSettings = {};
+        const namedColorMap = {};
+        
         result[0] && Object.keys(result[0]).forEach((key, index) => {
-          if (key !== 'name') colorSettings[key] = COLORS[index % COLORS.length];
+          if (key !== 'name') {
+            colorSettings[key] = COLORS[index % COLORS.length];
+          }
         });
   
-        // Transform the data into { name, value } format
-        const transformedData = result.map(item => {
-          const keys = Object.keys(item);
-          
-          // Assuming the first key is the group-by column (e.g., department)
-          const name = item[keys[0]];  // The first column in the result, like 'department'
-          
-          // The second key will be the aggregate value (e.g., id_count)
-          const value = item[keys[1]]; // The second column in the result, like 'id_count'
-  
-          return {
-            name: name,
-            value: value
-          };
+        const transformedData = formatGraphData(result, graph.graph_type).map(item => {
+          // Add abbreviation for name if it's longer than 10 characters
+          if (item.name && item.name.length > 10) {
+            const { abbreviated, fullName } = createAbbreviation(item.name);
+            item.abbreviated = abbreviated;
+            namedColorMap[abbreviated] = colorSettings[item.name] || COLORS[0];
+          }
+          return item;
         });
-  
+        console.log(transformedData);
         return {
           config_name: graph.config_name,
           graph_type: graph.graph_type,
-          data: transformedData,  // Pass the transformed data
+          data: transformedData,
           colorSettings: colorSettings,
+          namedColorMap: namedColorMap // Add this for abbreviation color mapping
         };
       }));
   
@@ -306,8 +358,7 @@ router.get('/getgraphs/:userId', async (req, res) => {
       console.error("Error fetching user graphs:", error);
       res.status(500).json({ success: false, error: "Error fetching graphs" });
     }
-  });
-  
+  }); 
 
   
   router.post('/generate-graph-config', async (req, res) => {

@@ -93,6 +93,36 @@ app.post('/translate', async (req, res) => {
       res.status(500).json({ error: 'Error translating text' });
   }
 });
+
+app.get("/api/records", (req, res) => {
+  const query = "SELECT * FROM student_achievements WHERE validate = false";
+  db.query(query, (err, results) => {
+    if (err) return res.status(500).send(err);
+    res.json(results);
+  });
+});
+
+// Approve record
+app.put("/api/records/:id/approve", (req, res) => {
+  const { id } = req.params;
+  const query = "UPDATE student_achievements SET validate = true WHERE id = ?";
+  db.query(query, [id], (err, results) => {
+    if (err) return res.status(500).send(err);
+    res.send("Record approved");
+  });
+});
+
+// Decline record
+app.delete("/api/records/:id", (req, res) => {
+  const { id } = req.params;
+  const query = "DELETE FROM student_achievements WHERE id = ?";
+  db.query(query, [id], (err, results) => {
+    if (err) return res.status(500).send(err);
+    res.send("Record declined");
+  });
+});
+
+
 cron.schedule('0 0 * * *', () => {
   console.log('Cron job triggered every minute.');
 

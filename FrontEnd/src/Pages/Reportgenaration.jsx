@@ -53,101 +53,107 @@ ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend,
 
 
 const sections = [
-  { title: 'Message from Management', details: ["Chairperson's Message", "Principal's Message"] },
-
-  { title: 'Curricular Design and Academic Performances', details: [
-    'List of Courses Offered',
-    'Overall and Department-wise Faculty Count and Faculty-Student Ratios',
-     'Placement Summary',
-    //'Overall Pass and Fail Percentage',
-    'Department-wise Pass and Fail Percentage',
-    'Average CGPA of Students',
-    'Graduation Rate of College',
-    'Guest Lectures Organized',
-    'Industrial Visits Organized',
-   // 'University Rank Holders'
-  ]},
-
-  {title: 'Department of IT',details:[
-    'IT List of Faculties',
-    'Student Faculty ratio',
-     'IT Students Achievements',
-     'IT Faculty Achievements',
-     'IT Placement details',
-     'IT GuestLectures',
-     'IT Industrial Visits'
-     //'IT Faculty Achievements',
-    // 'List of Ongoing Research Projects',
-    // 'List of Journal Papers Published',
-    // 'List of Patents Grants',
-    // 'Training Programmes Offered'
-  ]},
-
-  {
-    title:'Faculty Achievement',
-    details:[
-
-      'List of Faculties Department-wise',
-      'Awards Received',
-      'Research Works Projects and Book Publications',
-      'Conference details',
-      // 'Advanced Degree / Certifications',
-      // 'Leadership Roles',
-      // 'Public Lectures',
-      'Overall Performance'
+  { 
+    title: 'Message from Management', 
+    details: [
+      { name: "Chairperson's Message", type: 'TextOnly' },
+      { name: "Principal's Message", type: 'TextOnly' }
+    ] 
+  },
+  { 
+    title: 'Curricular Design and Academic Performances', 
+    details: [
+      { name: 'List of Courses Offered', type: 'All' },
+      { name: 'Overall and Department-wise Faculty Count and Faculty-Student Ratios', type: 'All' },
+      { name: 'Placement Summary', type: 'All' },
+      // { name: 'Overall Pass and Fail Percentage', type: 'All' },
+      { name: 'Department-wise Pass and Fail Percentage', type: 'All' },
+      { name: 'Average CGPA of Students', type: 'All' },
+      { name: 'Graduation Rate of College', type: 'All' },
+      { name: 'Guest Lectures Organized', type: 'All' },
+      { name: 'Industrial Visits Organized', type: 'All' },
+      // { name: 'University Rank Holders', type: 'All' }
+    ]
+  },
+  { 
+    title: 'Department of IT', 
+    details: [
+      { name: 'IT List of Faculties', type: 'All' },
+      { name: 'Student Faculty ratio', type: 'All' },
+      { name: 'IT Students Achievements', type: 'All' },
+      { name: 'IT Faculty Achievements', type: 'All' },
+      { name: 'IT Placement details', type: 'All' },
+      { name: 'IT Guest Lectures', type: 'All' },
+      { name: 'IT Industrial Visits', type: 'All' }
+      // { name: 'IT Faculty Achievements', type: 'All' },
+      // { name: 'List of Ongoing Research Projects', type: 'All' },
+      // { name: 'List of Journal Papers Published', type: 'All' },
+      // { name: 'List of Patents Grants', type: 'All' },
+      // { name: 'Training Programmes Offered', type: 'All' }
     ]
   },
   {
-    title:'Student Achievements',
-    details:[
-      'List of Students Department-wise',
-      // 'Top Performers in Academics',
-      // 'Awards Received by Students',
-      // 'Scholarships Received',
-      // 'Competition Wins',
-      // 'Internships',
-      // 'Projects'
-      'Paper Publications',
-      'Hackathons',
-      'Patents',
-      'Symposiums',
-      'Overall Performance',
-    ]
-  }
-  ,{
-    title:'Financial Statements',
-    details:[
-      'Sources of Income',
-      'Expense statements',
-      'Salary statements',
-      'Revenue generated',
-    ]
-  }
-  ,
-  {
-    title:'Infrastructural Development',
-    details:[
-      // 'New Academic, Administrative & Residential Buildings Introduced',
-      // 'Renovations & Upgradations',
-      // 'Campus Expansion – Lands Purchase Statements',
-      // 'Laboratories Inaugurated',
-      // 'Equipment Purchase Statements',
-      // 'Utility Improvements',
-      // 'Sustainability & Green Campus Initializations'
-      'Physical Infrastructure',
-      'Digital Infrastructure',
-      'Green Initiatives',
-      
+    title: 'Faculty Achievement',
+    details: [
+      { name: 'List of Faculties Department-wise', type: 'All' },
+      { name: 'Awards Received', type: 'All' },
+      { name: 'Research Works Projects and Book Publications', type: 'All' },
+      { name: 'Conference details', type: 'All' },
+      // { name: 'Advanced Degree / Certifications', type: 'All' },
+      // { name: 'Leadership Roles', type: 'All' },
+      // { name: 'Public Lectures', type: 'All' },
+      { name: 'Overall Performance', type: 'All' }
     ]
   },
   {
-    title:'Extra Curricular Activities',
-    details:[
-      'List of Clubs',
-      'List of Cells / Committees',
-      'List of Sports Available',
-      'Workshops & Seminars for Students & Faculties',
-      //'Cultural Events'
+    title: 'Student Achievements',
+    details: [
+      { name: 'List of Students Department-wise', type: 'All' },
+      // { name: 'Top Performers in Academics', type: 'All' },
+      // { name: 'Awards Received by Students', type: 'All' },
+      // { name: 'Scholarships Received', type: 'All' },
+      // { name: 'Competition Wins', type: 'All' },
+      // { name: 'Internships', type: 'All' },
+      // { name: 'Projects', type: 'All' },
+      { name: 'Paper Publications', type: 'All' },
+      { name: 'Hackathons', type: 'All' },
+      { name: 'Patents', type: 'All' },
+      { name: 'Symposiums', type: 'All' },
+      { name: 'Overall Performance', type: 'All' }
+    ]
+  },
+  {
+    title: 'Financial Statements',
+    details: [
+      { name: 'Sources of Income', type: 'All' },
+      { name: 'Expense statements', type: 'All' },
+      { name: 'Salary statements', type: 'All' },
+      { name: 'Revenue generated', type: 'All' }
+    ]
+  },
+  {
+    title: 'Infrastructural Development',
+    details: [
+      // { name: 'New Academic, Administrative & Residential Buildings Introduced', type: 'All' },
+      // { name: 'Renovations & Upgradations', type: 'All' },
+      // { name: 'Campus Expansion – Lands Purchase Statements', type: 'All' },
+      // { name: 'Labor atories Inaugurated', type: 'All' },
+      // { name: 'Equipment Purchase Statements', type: 'All' },
+      // { name: 'Utility Improvements', type: 'All' },
+      // { name: 'Sustainability & Green Campus Initializations', type: 'All' },
+      { name: 'Physical Infrastructure', type: 'All' },
+      { name: 'Digital Infrastructure', type: 'All' },
+      { name: 'Green Initiatives', type: 'All' }
+    ]
+  },
+  {
+    title: 'Extra Curricular Activities',
+    details: [
+      { name: 'List of Clubs', type: 'All' },
+      { name: 'List of Cells / Committees', type: 'All' },
+      { name: 'List of Sports Available', type: 'All' },
+      { name: 'Workshops & Seminars for Students & Faculties', type: 'All' },
+      // { name: 'Cultural Events', type: 'All' }
     ]
   }
 ];
@@ -1986,1050 +1992,1110 @@ const VersionHistoryModal = ({ open, onClose, sectionTitle, detailTitle, version
   
     return url; // Return original URL if no match
   };
-const Documents = () => {
-  const [openSections, setOpenSections] = useState({});
-  const [checked, setChecked] = useState({});
-  const [formData, setFormData] = useState({});
-  const [selectedData, setSelectedData] = useState({}); 
-  const [coverImageUrl, setCoverImageUrl] = useState(null);
-  const [imageError, setImageError] = useState(''); 
-  const [tableOfContents, setTableOfContents] = useState([]);
-  const [selectedSections, setSelectedSections] = useState([]); // Renamed from sections
-  const [sectionVersions, setSectionVersions] = useState({});
-  const location = useLocation();
-  const reportId=location.state;
-  const [activeChatSection, setActiveChatSection] = useState(null);
-  const [showChat, setShowChat] = useState(false);
-  const [chatMode, setChatMode] = useState('');
-  const [isHTMLReport, setIsHTMLReport] = useState(false);
+  const Documents = () => {
+    const [openSections, setOpenSections] = useState({});
+    const [checked, setChecked] = useState({});
+    const [formData, setFormData] = useState({});
+    const [selectedData, setSelectedData] = useState({}); 
+    const [coverImageUrl, setCoverImageUrl] = useState(null);
+    const [imageError, setImageError] = useState(''); 
+    const [tableOfContents, setTableOfContents] = useState([]);
+    const [selectedSections, setSelectedSections] = useState([]); // Renamed from sections
+    const [sectionVersions, setSectionVersions] = useState({});
+    const location = useLocation();
+    const reportId=location.state;
+    const [activeChatSection, setActiveChatSection] = useState(null);
+    const [showChat, setShowChat] = useState(false);
+    const [chatMode, setChatMode] = useState('');
+    const [isHTMLReport, setIsHTMLReport] = useState(false);
 
-  console.log(reportId);
-  const [availableSections, setAvailableSections] = useState([]);
-  const [reportSectionDetailId, setReportSectionDetailId] = useState(null); // To store the report_section_detail ID
-  const [openVersionModal, setOpenVersionModal] = useState({
-    open: false,
-    sectionTitle: '',
-    detailTitle: '',
-    versions: [],
-    index:'',
-    selectedVersion: null,
-  });
-  const [selectedImages, setSelectedImages] = useState({});
-  const [isReportLoading, setIsReportLoading] = useState(false);
+    console.log(reportId);
+    const [availableSections, setAvailableSections] = useState([]);
+    const [reportSectionDetailId, setReportSectionDetailId] = useState(null); // To store the report_section_detail ID
+    const [openVersionModal, setOpenVersionModal] = useState({
+      open: false,
+      sectionTitle: '',
+      detailTitle: '',
+      versions: [],
+      index:'',
+      selectedVersion: null,
+    });
+    const [selectedImages, setSelectedImages] = useState({});
+    const [isReportLoading, setIsReportLoading] = useState(false);
 
-  // const { reportId } = location.state || {};
-  const role= getTokenData().role;
-  useEffect(() => {
-    console.log('Current reportSectionDetailId:', reportSectionDetailId);
-  }, [reportSectionDetailId]);
-  useEffect(() => {
-    const fetchAvailableSections = async () => {
-      try {
-        const response = await axios.get(`http://localhost:3000/report/${reportId}/sections`, {
-          params: { role }
-        });
-        console.log(response.data);
-        // Filter the original sections based on available sections from backend
-        const filteredSections = sections.filter(section => 
-          response.data.includes(section.title)
-        );
-        
-        setAvailableSections(filteredSections);
-      } catch (error) {
-        console.error('Error fetching available sections:', error);
-        // Fallback logic based on role
-        let defaultSections = [];
-        switch(role) {
-          case 'academic_coordinator':
-            defaultSections = sections; // All sections
-            break;
-          case 'infrastructure_coordinator':
-            defaultSections = sections.filter(section => 
-              section.title === 'Infrastructural Development'
-            );
-            break;
-          case 'finance_coordinator':
-            defaultSections = sections.filter(section => 
-              section.title === 'Financial Statements'
-            );
-            break;
-          default:
-            defaultSections = [];
+    // const { reportId } = location.state || {};
+    const role= getTokenData().role;
+    useEffect(() => {
+      console.log('Current reportSectionDetailId:', reportSectionDetailId);
+    }, [reportSectionDetailId]);
+    useEffect(() => {
+      const fetchAvailableSections = async () => {
+        try {
+          const response = await axios.get(`http://localhost:3000/report/${reportId}/sections`, {
+            params: { role }
+          });
+          console.log(response.data);
+          // Filter the original sections based on available sections from backend
+          const filteredSections = sections.filter(section => 
+            response.data.includes(section.title)
+          );
+          
+          setAvailableSections(filteredSections);
+        } catch (error) {
+          console.error('Error fetching available sections:', error);
+          // Fallback logic based on role
+          let defaultSections = [];
+          switch(role) {
+            case 'academic_coordinator':
+              defaultSections = sections; // All sections
+              break;
+            case 'infrastructure_coordinator':
+              defaultSections = sections.filter(section => 
+                section.title === 'Infrastructural Development'
+              );
+              break;
+            case 'finance_coordinator':
+              defaultSections = sections.filter(section => 
+                section.title === 'Financial Statements'
+              );
+              break;
+            default:
+              defaultSections = [];
+          }
+          setAvailableSections(defaultSections);
         }
-        setAvailableSections(defaultSections);
-      }
-    };
+      };
 
-    if (reportId && role) {
-      fetchAvailableSections();
-    }
-  }, [reportId, role]);
-  const renderSectionChat = () => {
-    // Only render chat if showChat is true and activeChatSection is set
-    if (!showChat || !activeChatSection) return null;
-  
-    const { title, index } = activeChatSection;
-    const reportSectionDetailId = selectedData[`${title}-${index}`]?.reportSectionDetailId;
-  
-    // Get the reference to the subsection element
-    const subsectionRef = document.querySelector(`[data-section="${title}-${index}"]`);
-  
-    return (
-      <ChatPopover 
-        anchorEl={subsectionRef}
-        open={showChat}
-        onClose={() => {
-          setShowChat(false);
-          setActiveChatSection(null);
-        }}
-      >
-        <SectionChat
-          sectionTitle={title}
-          subsectionName={sections.find(sec => sec.title === title).details[index]}
-          reportId={reportId}
-          reportSectionDetailId={reportSectionDetailId}
-          initialMode={chatMode}
+      if (reportId && role) {
+        fetchAvailableSections();
+      }
+    }, [reportId, role]);
+    const renderSectionChat = () => {
+      // Only render chat if showChat is true and activeChatSection is set
+      if (!showChat || !activeChatSection) return null;
+    
+      const { title, index } = activeChatSection;
+      const reportSectionDetailId = selectedData[`${title}-${index}`]?.reportSectionDetailId;
+    
+      // Get the reference to the subsection element
+      const subsectionRef = document.querySelector(`[data-section="${title}-${index}"]`);
+    
+      return (
+        <ChatPopover 
+          anchorEl={subsectionRef}
+          open={showChat}
           onClose={() => {
             setShowChat(false);
             setActiveChatSection(null);
           }}
-        />
-      </ChatPopover>
-    );
-  };
-  const validateImageSize = (file) => {
-    const image = new window.Image();
-    image.src = URL.createObjectURL(file);
-  
-    return new Promise((resolve, reject) => {
-      image.onload = () => {
-        const width = image.width;
-        const height = image.height;
-  
-        // A4 at 300 DPI in pixels: 2480 x 3508
-        if (width === 1275 && height === 1650) {
-          resolve(true);
-        } else {
-          reject('Image must be A4 size (2480 x 3508 px at 300dpi).');
+        >
+          <SectionChat
+            sectionTitle={title}
+            subsectionName={sections.find(sec => sec.title === title).details[index].name} 
+            reportId={reportId}
+            reportSectionDetailId={reportSectionDetailId}
+            initialMode={chatMode}
+            onClose={() => {
+              setShowChat(false);
+              setActiveChatSection(null);
+            }}
+          />
+        </ChatPopover>
+      );
+    };
+    const validateImageSize = (file) => {
+      const image = new window.Image();
+      image.src = URL.createObjectURL(file);
+    
+      return new Promise((resolve, reject) => {
+        image.onload = () => {
+          const width = image.width;
+          const height = image.height;
+    
+          // A4 at 300 DPI in pixels: 2480 x 3508
+          if (width === 1275 && height === 1650) {
+            resolve(true);
+          } else {
+            reject('Image must be A4 size (2480 x 3508 px at 300dpi).');
+          }
+        };  
+        image.onerror = () => reject('Error loading image.');
+      });
+    };
+    
+    // Handle file input change and validate the image
+    // Inside handleFileChange function
+    const handleFileChange = async (event) => {
+      const file = event.target.files[0];
+      if (file) {
+        const fileType = file.type.split('/')[0];
+        if (fileType !== 'image') {
+          setImageError('Please upload an image file.');
+          return;
         }
-      };  
-      image.onerror = () => reject('Error loading image.');
-    });
-  };
-  
-  // Handle file input change and validate the image
-  // Inside handleFileChange function
-  const handleFileChange = async (event) => {
-    const file = event.target.files[0];
-    if (file) {
-      const fileType = file.type.split('/')[0];
-      if (fileType !== 'image') {
-        setImageError('Please upload an image file.');
+    
+        try {
+          setImageError(''); 
+          const isValid = await validateImageSize(file);
+          if (isValid) {
+            // Store the image URL instead of the file object
+            const imageUrl = URL.createObjectURL(file);
+            setCoverImageUrl(imageUrl);
+          }
+        } catch (error) {
+          // Make sure to set a string message for the error
+          setImageError(error.message || 'An unknown error occurred.'); 
+        }
+      }
+    };
+    
+    // Rendering the error message
+    {imageError && <p style={{ color: 'red' }}>{imageError}</p>}
+
+
+    const handleClick = (sectionTitle) => {
+      setOpenSections((prev) => ({
+        ...prev,
+        [sectionTitle]: !prev[sectionTitle],
+      }));
+    };
+
+    const handleCheck = async (sectionTitle, index) => {
+      const key = `${sectionTitle}-${index}`;
+      const isChecked = !checked[key];
+      const currentDetail = sections.find((sec) => sec.title === sectionTitle).details[index];
+
+      setChecked((prev) => ({
+        ...prev,
+        [key]: isChecked,
+      }));
+      
+      // Reset reportSectionDetailId and selectedImages when unchecking
+      if (!isChecked) {
+        setReportSectionDetailId(null);
+        setSelectedImages(prev => {
+          const newImages = {...prev};
+          delete newImages[key];
+          return newImages;
+        });
+      }
+    
+      // Fetch data only if checkbox is checked
+      if (isChecked) {
+        try {
+          // First, try to fetch the latest version
+          const latestVersionResponse = await axios.get('http://localhost:3000/report/section-details', {
+            params: {
+              reportId: reportId,
+              sectionName: sectionTitle,
+              subsectionName: sections.find((sec) => sec.title === sectionTitle).details[index].name,
+            }
+          });
+    
+          // Check if details exist
+          if (latestVersionResponse.data.details) {
+            const latestDetails = latestVersionResponse.data.details;
+            
+            // Set reportSectionDetailId only if details exist
+            setReportSectionDetailId(latestDetails.id);
+    
+            setSelectedData((prev) => ({
+              ...prev,
+              [key]: {
+                intro: latestDetails.introduction,
+                data: latestDetails.data,
+                summary: latestDetails.summary,
+                graphdata: latestDetails.graph_data,
+                youtubeUrl: latestDetails.youtube_url,
+                canUploadImages: true // Add a flag to enable image upload
+              }
+            }));
+    
+            // Fetch images for this section
+            const imagesResponse = await axios.get('http://localhost:3000/report/section-images', {
+              params: { reportSectionDetailId: latestDetails.id }
+            });
+    
+            // Update the selected data to include images
+            setSelectedData((prev) => ({
+              ...prev,
+              [key]: {
+                ...prev[key],
+                images: imagesResponse.data.images || []
+              }
+            }));
+    
+          } else{
+            // If no latest version exists, fetch default section data
+            const response = await axios.get(`http://localhost:3000/report/section-data`, {
+              params: { section: sections.find((sec) => sec.title === sectionTitle).details[index].name }
+            });
+            
+            // Update selected data with the fetched section data
+            setSelectedData((prev) => ({
+              ...prev,
+              [key]: {
+                ...response.data,
+                canUploadImages: false // Disable image upload
+              }
+            }));
+          }
+        } catch (error) {
+          console.error('Error fetching data:', error);
+          
+          // Fallback mechanism if first data fetch fails
+          try {
+            const response = await axios.get(`http://localhost:3000/report/section-data`, {
+              params: { section: sections.find((sec) => sec.title === sectionTitle).details[index].name }
+            });
+            
+            // Update selected data with fallback data
+            setSelectedData((prev) => ({
+              ...prev,
+              [key]: {
+                ...response.data,
+                canUploadImages: false // Disable image upload
+              }
+            }));
+          } catch (fallbackError) {
+            console.error('Fallback data fetch failed:', fallbackError);
+          }
+        }
+      } else {
+        // If checkbox is unchecked, remove the data for this section
+        setSelectedData((prev) => {
+          const newData = { ...prev };
+          delete newData[key];
+          return newData;
+        });
+      }
+    };
+    
+    
+    const handleGenerateWithAI = async (detailTitle) => {
+      try {
+        const response = await axios.get(`http://localhost:3000/report/section-data`, {
+          params: { section: detailTitle }
+        });
+    
+        const key = `${openVersionModal.sectionTitle}-${detailTitle}`;
+        setSelectedData((prev) => ({
+          ...prev,
+          [key]: response.data
+        }));
+      } catch (error) {
+        console.error('Error generating data with AI:', error);
+        toast.error('Failed to generate data with AI');
+      }
+    };
+
+    const handleInputChange = (sectionTitle, index, event) => {
+      const { name, value } = event.target;
+      setFormData((prev) => ({
+        ...prev,
+        [`${sectionTitle}-${index}-${name}`]: value,
+      }));
+    };
+
+    const notifysuccess = () => {
+      toast.success('Report Generated!!!', {
+        position: "top-center",
+        autoClose: 1500,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "colored",
+        transition: Zoom,
+      });
+    };
+    // Saving a section
+    const saveSection = async (sectionTitle, detailTitle, index) => {
+      const key = `${sectionTitle}-${index}`;
+      const sectionData = selectedData[key];
+    
+      try {
+        const response = await axios.post('http://localhost:3000/report/section-details', {
+          reportId: reportId,
+          sectionName: sectionTitle,
+          subsectionName: detailTitle.name,
+          introduction: sectionData?.intro || '',
+          data: sectionData?.data || [],
+          summary: sectionData?.summary || '',
+          graphData: sectionData?.graphdata || null,
+          youtubeUrl: sectionData?.youtubeUrl || null,
+          createdBy: getTokenData().username
+        });
+    
+        // Update versions state with new details
+        setSectionVersions(prev => ({
+          ...prev,
+          [key]: {
+            ...(prev[key] || {}),
+            [detailTitle]: {
+              currentVersion: response.data.version,
+              sectionDetailsId: response.data.sectionDetailsId,
+              versionHistoryId: response.data.versionHistoryId,
+              versions: [
+                ...(prev[key]?.[detailTitle]?.versions || []),
+                response.data.version
+              ]
+            }
+          }
+        }));
+    
+        // Refetch the section details to update the state
+        try {
+          const latestVersionResponse = await axios.get('http://localhost:3000/report/section-details', {
+            params: {
+              reportId: reportId,
+              sectionName: sectionTitle,
+              subsectionName: detailTitle,
+            }
+          });
+    
+          // If details exist, update the state
+          if (latestVersionResponse.data.details) {
+            const latestDetails = latestVersionResponse.data.details;
+    
+            // Set reportSectionDetailId
+            setReportSectionDetailId(latestDetails.id);
+    
+            // Update selected data with latest details and enable image upload
+            setSelectedData((prev) => ({
+              ...prev,
+              [key]: {
+                intro: latestDetails.introduction,
+                data: latestDetails.data,
+                summary: latestDetails.summary,
+                graphdata: latestDetails.graph_data,
+                youtubeUrl: sectionData?.youtubeUrl || null,
+                canUploadImages: true // Enable image upload
+              }
+            }));
+    
+            // Fetch images for this section
+            const imagesResponse = await axios.get('http://localhost:3000/report/section-images', {
+              params: { reportSectionDetailId: latestDetails.id }
+            });
+    
+            // Update the selected data to include images
+            setSelectedData((prev) => ({
+              ...prev,
+              [key]: {
+                ...prev[key],
+                images: imagesResponse.data.images || []
+              }
+            }));
+          }
+        } catch (refetchError) {
+          console.error('Error refetching section details:', refetchError);
+        }
+    
+        // Set the report section detail ID
+        setReportSectionDetailId(response.data.report_section_id);
+    
+        // Success toast
+        toast.success(`Section ${detailTitle} saved successfully (Version ${response.data.version})`);
+      } catch (error) {
+        console.error('Save failed', error);
+        toast.error(`Failed to save ${detailTitle}: ${error.response?.data?.details || error.message}`);
+      }
+    };
+
+
+    const handleSubmit = () => {
+      const contents = [];
+      setIsReportLoading(true);
+      const chosenSections = sections.map(section => {
+        const selectedDetails = section.details.map((detail, index) => {
+          const key = `${section.title}-${index}`;
+    
+          if (checked[key]) { // Include only checked items
+            const subItem = {
+              title: detail.name,
+              page: contents.length + 2 // Increment page number for each detail
+            };
+    
+            // Add the main section if it doesn't exist in the table of contents
+            const mainItemIndex = contents.findIndex(item => item.title === section.title);
+            if (mainItemIndex === -1) {
+              contents.push({ title: section.title, page: contents.length + 1, subItems: [subItem] });
+            } else {
+              contents[mainItemIndex].subItems.push(subItem);
+            }
+    
+            // Return the data needed for the selected section detail
+            return {
+              title: detail.name,
+              intro: selectedData[key]?.intro || formData[`${section.title}-${index}-description`] || '',
+              data: selectedData[key]?.data || [],
+              summary: selectedData[key]?.summary || '',
+              graphdata: selectedData[key]?.graphdata || null,
+              youtubeUrl: selectedData[key]?.youtubeUrl || null ,
+              images:selectedData[key]?.images || null
+            };
+          }
+          return null;
+        }).filter(detail => detail != null); // Remove unchecked items
+    
+        // Only include sections that have selected details
+        return selectedDetails.length > 0 ? { title: section.title, details: selectedDetails } : null;
+      }).filter(section => section != null); // Remove empty sections
+    
+      setTableOfContents(contents);
+      setSelectedSections(chosenSections); // Update selectedSections with structured data
+    };
+    const handleViewVersions = async (sectionTitle, detailTitle,index) => {
+      // Check if reportSectionDetailId is already set
+      if (!reportSectionDetailId) {
+        toast.error('No section detail ID available. Please check the section first.');
         return;
       }
-  
+      console.log(sectionTitle+"----"+detailTitle);
       try {
-        setImageError(''); 
-        const isValid = await validateImageSize(file);
-        if (isValid) {
-          // Store the image URL instead of the file object
-          const imageUrl = URL.createObjectURL(file);
-          setCoverImageUrl(imageUrl);
-        }
-      } catch (error) {
-        // Make sure to set a string message for the error
-        setImageError(error.message || 'An unknown error occurred.'); 
-      }
-    }
-  };
-  
-  // Rendering the error message
-  {imageError && <p style={{ color: 'red' }}>{imageError}</p>}
-
-
-  const handleClick = (sectionTitle) => {
-    setOpenSections((prev) => ({
-      ...prev,
-      [sectionTitle]: !prev[sectionTitle],
-    }));
-  };
-
-  const handleCheck = async (sectionTitle, index) => {
-    const key = `${sectionTitle}-${index}`;
-    const isChecked = !checked[key];
-    
-    setChecked((prev) => ({
-      ...prev,
-      [key]: isChecked,
-    }));
-    
-    // Reset reportSectionDetailId and selectedImages when unchecking
-    if (!isChecked) {
-      setReportSectionDetailId(null);
-      setSelectedImages(prev => {
-        const newImages = {...prev};
-        delete newImages[key];
-        return newImages;
-      });
-    }
-  
-    // Fetch data only if checkbox is checked
-    if (isChecked) {
-      try {
-        // First, try to fetch the latest version
-        const latestVersionResponse = await axios.get('http://localhost:3000/report/section-details', {
-          params: {
-            reportId: reportId,
-            sectionName: sectionTitle,
-            subsectionName: sections.find((sec) => sec.title === sectionTitle).details[index],
-          }
+        const versionsResponse = await axios.get(`http://localhost:3000/report/section-versions`, {
+          params: { reportSectionDetailId } // Fetch versions using the ID
         });
-  
-        // Check if details exist
-        if (latestVersionResponse.data.details) {
-          const latestDetails = latestVersionResponse.data.details;
-          
-          // Set reportSectionDetailId only if details exist
-          setReportSectionDetailId(latestDetails.id);
-  
-          setSelectedData((prev) => ({
-            ...prev,
-            [key]: {
-              intro: latestDetails.introduction,
-              data: latestDetails.data,
-              summary: latestDetails.summary,
-              graphdata: latestDetails.graph_data,
-              youtubeUrl: latestDetails.youtube_url,
-              canUploadImages: true // Add a flag to enable image upload
-            }
-          }));
-  
-          // Fetch images for this section
-          const imagesResponse = await axios.get('http://localhost:3000/report/section-images', {
-            params: { reportSectionDetailId: latestDetails.id }
-          });
-  
-          // Update the selected data to include images
-          setSelectedData((prev) => ({
-            ...prev,
-            [key]: {
-              ...prev[key],
-              images: imagesResponse.data.images || []
-            }
-          }));
-  
-        } else {
-          // If no latest version exists, fetch default section data
-          const response = await axios.get(`http://localhost:3000/report/section-data`, {
-            params: { section: sections.find((sec) => sec.title === sectionTitle).details[index] }
-          });
-          
-          // Update selected data with the fetched section data
-          setSelectedData((prev) => ({
-            ...prev,
-            [key]: {
-              ...response.data,
-              canUploadImages: false // Disable image upload
-            }
-          }));
-        }
+        console.log(versionsResponse.data.versions);
+        setOpenVersionModal({
+          open: true,
+          sectionTitle: sectionTitle,
+          detailTitle: detailTitle.name,
+          index:index,
+          versions: versionsResponse.data.versions || [], // Set the fetched versions
+          selectedVersion: null, // Reset selected version
+        });
       } catch (error) {
-        console.error('Error fetching data:', error);
-        
-        // Fallback mechanism if first data fetch fails
-        try {
-          const response = await axios.get(`http://localhost:3000/report/section-data`, {
-            params: { section: sections.find((sec) => sec.title === sectionTitle).details[index] }
-          });
-          
-          // Update selected data with fallback data
-          setSelectedData((prev) => ({
-            ...prev,
-            [key]: {
-              ...response.data,
-              canUploadImages: false // Disable image upload
-            }
-          }));
-        } catch (fallbackError) {
-          console.error('Fallback data fetch failed:', fallbackError);
-        }
+        console.error('Failed to fetch versions', error);
+        toast.error('Failed to fetch versions');
       }
-    } else {
-      // If checkbox is unchecked, remove the data for this section
-      setSelectedData((prev) => {
-        const newData = { ...prev };
-        delete newData[key];
-        return newData;
-      });
-    }
-  };
-  
-  
-  const handleGenerateWithAI = async (detailTitle) => {
-    try {
-      const response = await axios.get(`http://localhost:3000/report/section-data`, {
-        params: { section: detailTitle }
-      });
-  
-      const key = `${openVersionModal.sectionTitle}-${detailTitle}`;
-      setSelectedData((prev) => ({
+    };
+
+    const handleSelectVersion = (version) => {
+      console.log(version);
+      console.log(JSON.parse(version.content));
+      // Since version contains all necessary details, no need for an API call
+      const versionDetails = {
+        introduction: JSON.parse(version.content).introduction,
+        summary: JSON.parse(version.content).summary,
+        data: JSON.parse(version.content).data,
+        graph_data: JSON.parse(version.content).graphData
+      };
+      
+      // Update the selected version details in the modal
+      setOpenVersionModal((prev) => ({
         ...prev,
-        [key]: response.data
+        selectedVersion: versionDetails 
       }));
-    } catch (error) {
-      console.error('Error generating data with AI:', error);
-      toast.error('Failed to generate data with AI');
-    }
-  };
+    };
 
-  const handleInputChange = (sectionTitle, index, event) => {
-    const { name, value } = event.target;
-    setFormData((prev) => ({
-      ...prev,
-      [`${sectionTitle}-${index}-${name}`]: value,
-    }));
-  };
-
-  const notifysuccess = () => {
-    toast.success('Report Generated!!!', {
-      position: "top-center",
-      autoClose: 1500,
-      hideProgressBar: false,
-      closeOnClick: true,
-      pauseOnHover: true,
-      draggable: true,
-      progress: undefined,
-      theme: "colored",
-      transition: Zoom,
-    });
-  };
-  // Saving a section
-  const saveSection = async (sectionTitle, detailTitle, index) => {
-    const key = `${sectionTitle}-${index}`;
-    const sectionData = selectedData[key];
-  
-    try {
-      const response = await axios.post('http://localhost:3000/report/section-details', {
-        reportId: reportId,
-        sectionName: sectionTitle,
-        subsectionName: detailTitle,
-        introduction: sectionData?.intro || '',
-        data: sectionData?.data || [],
-        summary: sectionData?.summary || '',
-        youtubeUrl: sectionData?.youtubeUrl || null,
-        graphData: sectionData?.graphdata || null,
-        createdBy: getTokenData().username
-      });
-  
-      // Update versions state with new details
-      setSectionVersions(prev => ({
+    const handleBringToEditor = (introduction, summary, graphData, data) => {
+      // Construct the key based on sectionTitle and detailTitle
+      
+      const key = `${openVersionModal.sectionTitle}-${openVersionModal.index}`;
+      console.log("Bringing to editor with key:", selectedData);
+      
+      // Create the sanitized data object
+      const sanitizedData = {
+        intro: introduction || '',
+        data: Array.isArray(data) ? data : (typeof data === 'string' ? JSON.parse(data) : []),
+        summary: summary || '',
+        graphdata: graphData || null
+      };
+    
+      // Reset the current editor data before updating with new version data
+      setSelectedData(prev => ({
         ...prev,
         [key]: {
-          ...(prev[key] || {}),
-          [detailTitle]: {
-            currentVersion: response.data.version,
-            sectionDetailsId: response.data.sectionDetailsId,
-            versionHistoryId: response.data.versionHistoryId,
-            versions: [
-              ...(prev[key]?.[detailTitle]?.versions || []),
-              response.data.version
-            ]
-          }
+          intro: '', // Reset introduction
+          data: [], // Reset data table
+          summary: '', // Reset summary
+          graphdata: null // Reset graph data
         }
       }));
-  
-      // Refetch the section details to update the state
+    
+      // Update the selectedData state with new version data
+      setSelectedData(prev => ({
+        ...prev,
+        [key]: {
+          ...prev[key], // Preserve existing data if any
+          ...sanitizedData // Update with new version data
+        }
+      }));
+    
+      // Close the modal after bringing to editor
+      setOpenVersionModal({ open: false, sectionTitle: '', detailTitle: '', versions: [], selectedVersion: null,index:'' });
+    };
+    const handleImageChange = (sectionTitle, index, event) => {
+      const files = Array.from(event.target.files);
+      const key = `${sectionTitle}-${index}`;
+    
+      // Initialize descriptions as empty strings for new images
+      const initialDescriptions = files.map(() => '');
+    
+      setSelectedImages((prev) => ({
+        ...prev,
+        [key]: files.map((file, idx) => ({
+          file,
+          description: initialDescriptions[idx],
+        })),
+      }));
+    };
+    
+    const handleDescriptionChange = (sectionTitle, index, imgIndex, value) => {
+      const key = `${sectionTitle}-${index}`;
+    
+      setSelectedImages((prev) => ({
+        ...prev,
+        [key]: prev[key].map((imgObj, i) =>
+          i === imgIndex ? { ...imgObj, description: value } : imgObj
+        ),
+      }));
+    };
+    
+    const handleUploadImages = async (sectionTitle, index) => {
+      const key = `${sectionTitle}-${index}`;
+      const images = selectedImages[key];
+    
+      if (!selectedData[key]?.canUploadImages) {
+        toast.error('Please save the section before uploading images.');
+        return;
+      }
+    
+      if (!images || images.length === 0) {
+        toast.error('No images selected for upload.');
+        return;
+      }
+    
       try {
-        const latestVersionResponse = await axios.get('http://localhost:3000/report/section-details', {
-          params: {
-            reportId: reportId,
-            sectionName: sectionTitle,
-            subsectionName: detailTitle,
+        const formData = new FormData();
+        formData.append('reportId', reportId);
+        formData.append('reportSectionDetailId', reportSectionDetailId);
+    
+        images.forEach(({ file, description }) => {
+          formData.append('images', file);
+          formData.append('descriptions', description || '');
+        });
+    
+        const response = await axios.post(
+          'http://localhost:3000/report/upload-images',
+          formData,
+          {
+            headers: { 'Content-Type': 'multipart/form-data' },
+          }
+        );
+    
+        const imagesResponse = await axios.get(
+          'http://localhost:3000/report/section-images',
+          {
+            params: { reportSectionDetailId },
+          }
+        );
+    
+        setSelectedData((prev) => ({
+          ...prev,
+          [`${sectionTitle}-${index}`]: {
+            ...prev[`${sectionTitle}-${index}`],
+            images: imagesResponse.data.images || [],
+          },
+        }));
+    
+        setSelectedImages((prev) => ({ ...prev, [key]: [] }));
+        toast.success('Images uploaded successfully');
+      } catch (error) {
+        console.error('Upload error:', error.response?.data || error.message);
+        toast.error(`Failed to upload images: ${error.response?.data?.error || 'Unknown error'}`);
+      }
+    };
+    const handleDeleteImage = async (imageData, reportSectionDetailId, title, index) => {
+      try {
+        // Ensure we're passing the full URL without leading slash
+        const imageUrl = imageData.url.replace(/^\/+/, '');
+    
+        const response = await axios.delete('http://localhost:3000/report/delete-image', {
+          data: {
+            imageUrl,
+            reportSectionDetailId
           }
         });
-  
-        // If details exist, update the state
-        if (latestVersionResponse.data.details) {
-          const latestDetails = latestVersionResponse.data.details;
-          
-          // Set reportSectionDetailId
-          setReportSectionDetailId(latestDetails.id);
-  
-          // Update selected data with latest details and enable image upload
-          setSelectedData((prev) => ({
-            ...prev,
-            [key]: {
-              intro: latestDetails.introduction,
-              data: latestDetails.data,
-              summary: latestDetails.summary,
-              graphdata: latestDetails.graph_data,
-              youtubeUrl: sectionData?.youtubeUrl || null,
-              canUploadImages: true // Enable image upload
-            }
-          }));
-  
-          // Fetch images for this section
-          const imagesResponse = await axios.get('http://localhost:3000/report/section-images', {
-            params: { reportSectionDetailId: latestDetails.id }
-          });
-  
-          // Update the selected data to include images
-          setSelectedData((prev) => ({
-            ...prev,
-            [key]: {
-              ...prev[key],
-              images: imagesResponse.data.images || []
-            }
-          }));
-        }
-      } catch (refetchError) {
-        console.error('Error refetching section details:', refetchError);
-      }
-  
-      // Set the report section detail ID
-      setReportSectionDetailId(response.data.report_section_id);
-      
-      // Success toast
-      toast.success(`Section ${detailTitle} saved successfully (Version ${response.data.version})`);
-    } catch (error) {
-      console.error('Save failed', error);
-      toast.error(`Failed to save ${detailTitle}: ${error.response?.data?.details || error.message}`);
-    }
-  };
-
-
-  const handleSubmit = () => {
-    const contents = []; // This will hold the Table of Contents entries
-    setIsReportLoading(true);
-    const chosenSections = sections.map(section => {
-      const selectedDetails = section.details.map((detail, index) => {
-        const key = `${section.title}-${index}`;
-  
-        if (checked[key]) { // Include only checked items
-          const subItem = {
-            title: detail,
-            page: contents.length + 2 // Increment page number for each detail
-          };
-  
-          // Add the main section if it doesn't exist in the table of contents
-          const mainItemIndex = contents.findIndex(item => item.title === section.title);
-          if (mainItemIndex === -1) {
-            contents.push({ title: section.title, page: contents.length + 1, subItems: [subItem] });
-          } else {
-            contents[mainItemIndex].subItems.push(subItem);
-          }
-  
-          // Return the data needed for the selected section detail
+    
+        // Update the state to remove the deleted image
+        setSelectedData((prev) => {
+          const updatedImages = prev[`${title}-${index}`].images.filter(
+            img => img.url !== imageData.url
+          );
           return {
-            title: detail,
-            intro: selectedData[key]?.intro || formData[`${section.title}-${index}-description`] || '',
-            data: selectedData[key]?.data || [],
-            summary: selectedData[key]?.summary || '',
-            graphdata: selectedData[key]?.graphdata || null,
-            youtubeUrl: selectedData[key]?.youtubeUrl || null ,
-            images:selectedData[key]?.images || null
+            ...prev,
+            [`${title}-${index}`]: {
+              ...prev[`${title}-${index}`],
+              images: updatedImages
+            }
           };
-        }
-        return null;
-      }).filter(detail => detail != null); // Remove unchecked items
-  
-      // Only include sections that have selected details
-      return selectedDetails.length > 0 ? { title: section.title, details: selectedDetails } : null;
-    }).filter(section => section != null); // Remove empty sections
-  
-    setTableOfContents(contents);
-    setSelectedSections(chosenSections); // Update selectedSections with structured data
-  };
-  const handleViewVersions = async (sectionTitle, detailTitle,index) => {
-    // Check if reportSectionDetailId is already set
-    if (!reportSectionDetailId) {
-      toast.error('No section detail ID available. Please check the section first.');
-      return;
-    }
-    console.log(sectionTitle+"----"+detailTitle);
-    try {
-      const versionsResponse = await axios.get(`http://localhost:3000/report/section-versions`, {
-        params: { reportSectionDetailId } // Fetch versions using the ID
-      });
-      console.log(versionsResponse.data.versions);
-      setOpenVersionModal({
-        open: true,
-        sectionTitle: sectionTitle,
-        detailTitle: detailTitle,
-        index:index,
-        versions: versionsResponse.data.versions || [], // Set the fetched versions
-        selectedVersion: null, // Reset selected version
-      });
-    } catch (error) {
-      console.error('Failed to fetch versions', error);
-      toast.error('Failed to fetch versions');
-    }
-  };
-
-  const handleSelectVersion = (version) => {
-    console.log(version);
-    console.log(JSON.parse(version.content));
-    // Since version contains all necessary details, no need for an API call
-    const versionDetails = {
-      introduction: JSON.parse(version.content).introduction,
-      summary: JSON.parse(version.content).summary,
-      data: JSON.parse(version.content).data,
-      graph_data: JSON.parse(version.content).graphData
-    };
+        });
     
-    // Update the selected version details in the modal
-    setOpenVersionModal((prev) => ({
-      ...prev,
-      selectedVersion: versionDetails 
-    }));
-  };
-
-  const handleBringToEditor = (introduction, summary, graphData, data) => {
-    // Construct the key based on sectionTitle and detailTitle
-    
-    const key = `${openVersionModal.sectionTitle}-${openVersionModal.index}`;
-    console.log("Bringing to editor with key:", selectedData);
-    
-    // Create the sanitized data object
-    const sanitizedData = {
-      intro: introduction || '',
-      data: Array.isArray(data) ? data : (typeof data === 'string' ? JSON.parse(data) : []),
-      summary: summary || '',
-      graphdata: graphData || null
-    };
-  
-    // Reset the current editor data before updating with new version data
-    setSelectedData(prev => ({
-      ...prev,
-      [key]: {
-        intro: '', // Reset introduction
-        data: [], // Reset data table
-        summary: '', // Reset summary
-        graphdata: null // Reset graph data
-      }
-    }));
-  
-    // Update the selectedData state with new version data
-    setSelectedData(prev => ({
-      ...prev,
-      [key]: {
-        ...prev[key], // Preserve existing data if any
-        ...sanitizedData // Update with new version data
-      }
-    }));
-  
-    // Close the modal after bringing to editor
-    setOpenVersionModal({ open: false, sectionTitle: '', detailTitle: '', versions: [], selectedVersion: null,index:'' });
-  };
-  const handleImageChange = (sectionTitle, index, event) => {
-    const files = Array.from(event.target.files);
-    const key = `${sectionTitle}-${index}`;
-  
-    // Initialize descriptions as empty strings for new images
-    const initialDescriptions = files.map(() => '');
-  
-    setSelectedImages((prev) => ({
-      ...prev,
-      [key]: files.map((file, idx) => ({
-        file,
-        description: initialDescriptions[idx],
-      })),
-    }));
-  };
-  
-  const handleDescriptionChange = (sectionTitle, index, imgIndex, value) => {
-    const key = `${sectionTitle}-${index}`;
-  
-    setSelectedImages((prev) => ({
-      ...prev,
-      [key]: prev[key].map((imgObj, i) =>
-        i === imgIndex ? { ...imgObj, description: value } : imgObj
-      ),
-    }));
-  };
-  
-  const handleUploadImages = async (sectionTitle, index) => {
-    const key = `${sectionTitle}-${index}`;
-    const images = selectedImages[key];
-  
-    if (!selectedData[key]?.canUploadImages) {
-      toast.error('Please save the section before uploading images.');
-      return;
-    }
-  
-    if (!images || images.length === 0) {
-      toast.error('No images selected for upload.');
-      return;
-    }
-  
-    try {
-      const formData = new FormData();
-      formData.append('reportId', reportId);
-      formData.append('reportSectionDetailId', reportSectionDetailId);
-  
-      images.forEach(({ file, description }) => {
-        formData.append('images', file);
-        formData.append('descriptions', description || '');
-      });
-  
-      const response = await axios.post(
-        'http://localhost:3000/report/upload-images',
-        formData,
-        {
-          headers: { 'Content-Type': 'multipart/form-data' },
-        }
-      );
-  
-      const imagesResponse = await axios.get(
-        'http://localhost:3000/report/section-images',
-        {
-          params: { reportSectionDetailId },
-        }
-      );
-  
-      setSelectedData((prev) => ({
-        ...prev,
-        [`${sectionTitle}-${index}`]: {
-          ...prev[`${sectionTitle}-${index}`],
-          images: imagesResponse.data.images || [],
-        },
-      }));
-  
-      setSelectedImages((prev) => ({ ...prev, [key]: [] }));
-      toast.success('Images uploaded successfully');
-    } catch (error) {
-      console.error('Upload error:', error.response?.data || error.message);
-      toast.error(`Failed to upload images: ${error.response?.data?.error || 'Unknown error'}`);
-    }
-  };
-  const handleDeleteImage = async (imageData, reportSectionDetailId, title, index) => {
-    try {
-      // Ensure we're passing the full URL without leading slash
-      const imageUrl = imageData.url.replace(/^\/+/, '');
-  
-      const response = await axios.delete('http://localhost:3000/report/delete-image', {
-        data: {
-          imageUrl,
-          reportSectionDetailId
-        }
-      });
-  
-      // Update the state to remove the deleted image
-      setSelectedData((prev) => {
-        const updatedImages = prev[`${title}-${index}`].images.filter(
-          img => img.url !== imageData.url
+        toast.success('Image deleted successfully');
+      } catch (error) {
+        console.error('Error deleting image:', error.response?.data || error.message);
+        toast.error(
+          error.response?.data?.error || 
+          'Failed to delete image'
         );
-        return {
-          ...prev,
-          [`${title}-${index}`]: {
-            ...prev[`${title}-${index}`],
-            images: updatedImages
-          }
-        };
-      });
-  
-      toast.success('Image deleted successfully');
-    } catch (error) {
-      console.error('Error deleting image:', error.response?.data || error.message);
-      toast.error(
-        error.response?.data?.error || 
-        'Failed to delete image'
-      );
-    }
-  };
+      }
+    };
 
-return (
-  <Container showChat={showChat}>
-  <TitleC>Generate Report</TitleC>
-  
-  <MainContentWrapper>
-    <DocumentSection showChat={showChat}>
+  return (
+    <Container showChat={showChat}>
+    <TitleC>Generate Report</TitleC>
+    
+    <MainContentWrapper>
+      <DocumentSection showChat={showChat}>
 
-      {/* Image Picker for Cover Page */}
-      <div style={{ marginBottom: '20px' }}>
-        <label>
-          <strong>Select Cover Image:</strong>
-          <input type="file" accept="image/*" onChange={handleFileChange} />
-        </label>
-        {imageError && <p style={{ color: 'red' }}>{imageError}</p>}
-      </div>
-      <List component="nav">
-        {availableSections.map(({ title, details }) => (
-          <React.Fragment key={title}>
-            <StyledListItem button onClick={() => handleClick(title)}>
-              <ListItemIconStyled>
-                {openSections[title] ? <ExpandLess /> : <ExpandMore />}
-              </ListItemIconStyled>
-              <ListItemText primary={title} />
-            </StyledListItem>
+        {/* Image Picker for Cover Page */}
+        <div style={{ marginBottom: '20px' }}>
+          <label>
+            <strong>Select Cover Image:</strong>
+            <input type="file" accept="image/*" onChange={handleFileChange} />
+          </label>
+          {imageError && <p style={{ color: 'red' }}>{imageError}</p>}
+        </div>
+        <List component="nav">
+          {availableSections.map(({ title, details }) => (
+            <React.Fragment key={title}>
+              <StyledListItem button onClick={() => handleClick(title)}>
+                <ListItemIconStyled>
+                  {openSections[title] ? <ExpandLess /> : <ExpandMore />}
+                </ListItemIconStyled>
+                <ListItemText primary={title} />
+              </StyledListItem>
 
-            <Collapse in={openSections[title]} timeout="auto" unmountOnExit>
-              <List component="div" disablePadding>
+              <Collapse in={openSections[title]} timeout="auto" unmountOnExit>
+                <List component="div" disablePadding>
                 {details.map((detail, index) => (
-                  <React.Fragment key={index}>
-                    <StyledListItem style={{ paddingLeft: '4em' }}>
-                      <ListItemIconStyled>
-                        <Checkbox
-                          edge="start"
-                          checked={checked[`${title}-${index}`] || false}
-                          onChange={() => handleCheck(title, index)}
-                        />
-                      </ListItemIconStyled>
-                      <ListItemText primary={detail} />
-                    </StyledListItem>
-                    
-                    {/* Conditionally render input or fetched data */}
-                    {checked[`${title}-${index}`] && (
-  title === 'Message from Management' ? (
-    <StyledListItem style={{ paddingLeft: '6em' }}>
-      <TextField
-        label="Description"
-        variant="outlined"
-        fullWidth
-        name="description"
-        value={formData[`${title}-${index}-description`] || ''}
-        onChange={(e) => handleInputChange(title, index, e)}
-        multiline
-        rows={4}
-      />
-    </StyledListItem>
-  ) : (
-    <StyledListItem 
-      style={{ 
-        paddingLeft: '6em', 
-        flexDirection: 'column', 
-        alignItems: 'flex-start',
-      }}
-      data-section={`${title}-${index}`} // Add this line
-    >
-      {/* Add Version Tracking Buttons */}
-      <Box 
-        display="flex" 
-        justifyContent="space-between" 
-        width="100%" 
-        marginBottom="10px"
-      >
-        <Button 
-          variant="contained" 
-          color="primary" 
-          onClick={() => saveSection(title, detail, index)}
-        >
-          Save Section
-        </Button>
-  
-          <Button 
-            variant="outlined" 
-            color="secondary"
-            onClick={() => handleViewVersions(title,detail,index)}
-          >
-            View Versions
-          </Button>
-          <Button 
-                      variant="outlined" 
-                      color="primary"
-                      onClick={() => {
-                        setActiveChatSection({ 
-                          title: title, 
-                          index: index 
-                        });
-                        setChatMode('feedback');
-                        setShowChat(true);
+                    <React.Fragment key={index}>
+                      <StyledListItem style={{ paddingLeft: '4em' }}>
+                        <ListItemIconStyled>
+                          <Checkbox
+                            edge="start"
+                            checked={checked[`${title}-${index}`] || false}
+                            onChange={() => handleCheck(title, index)}
+                          />
+                        </ListItemIconStyled>
+                        <ListItemText primary={detail.name} /> {/* Change this line */}
+                      </StyledListItem>
+
+                      
+                      {/* Conditionally render input or fetched data */}
+                      {checked[`${title}-${index}`] && (
+              <>
+                {detail.type === 'TextOnly' && (
+                  <StyledListItem 
+                  style={{ 
+                    paddingLeft: '6em', 
+                    flexDirection: 'column', 
+                    alignItems: 'flex-start',
+                  }}
+                  data-section={`${title}-${index}`} // Add this line
+                >
+                  {/* Add Version Tracking Buttons */}
+                  <Box 
+                    display="flex" 
+                    justifyContent="space-between" 
+                    width="100%" 
+                    marginBottom="10px"
+                  >
+                    <Button 
+                      variant="contained" 
+                      color="primary" 
+                      onClick={() => saveSection(title, detail, index)}
+                    >
+                      Save Section
+                    </Button>
+              
+                      <Button 
+                        variant="outlined" 
+                        color="secondary"
+                        onClick={() => handleViewVersions(title,detail,index)}
+                      >
+                        View Versions
+                      </Button>
+                      <Button 
+                                  variant="outlined" 
+                                  color="primary"
+                                  onClick={() => {
+                                    setActiveChatSection({ 
+                                      title: title, 
+                                      index: index 
+                                    });
+                                    setChatMode('feedback');
+                                    setShowChat(true);
+                                  }}
+                                >
+                                  Feedback Discussion
+                                </Button>
+            
+                  </Box>
+                  <TextField
+                    label="Introduction"
+                    variant="outlined"
+                    fullWidth
+                    multiline
+                    rows={4}
+                    value={selectedData[`${title}-${index}`]?.intro || ""}
+                    onChange={(e) => {
+                      setSelectedData(prev => ({
+                        ...prev,
+                        [`${title}-${index}`]: {
+                          ...prev[`${title}-${index}`],
+                          intro: e.target.value
+                        }
+                      }));
+                    }}
+                    style={{ marginBottom: '20px' }}
+                  />
+                  </StyledListItem>
+                )}
+
+                {detail.type === 'All' && (
+                  <StyledListItem 
+                  style={{ 
+                    paddingLeft: '6em', 
+                    flexDirection: 'column', 
+                    alignItems: 'flex-start',
+                  }}
+                  data-section={`${title}-${index}`} // Add this line
+                >
+                  {/* Add Version Tracking Buttons */}
+                  <Box 
+                    display="flex" 
+                    justifyContent="space-between" 
+                    width="100%" 
+                    marginBottom="10px"
+                  >
+                    <Button 
+                      variant="contained" 
+                      color="primary" 
+                      onClick={() => saveSection(title, detail, index)}
+                    >
+                      Save Section
+                    </Button>
+              
+                      <Button 
+                        variant="outlined" 
+                        color="secondary"
+                        onClick={() => handleViewVersions(title,detail,index)}
+                      >
+                        View Versions
+                      </Button>
+                      <Button 
+                                  variant="outlined" 
+                                  color="primary"
+                                  onClick={() => {
+                                    setActiveChatSection({ 
+                                      title: title, 
+                                      index: index 
+                                    });
+                                    setChatMode('feedback');
+                                    setShowChat(true);
+                                  }}
+                                >
+                                  Feedback Discussion
+                                </Button>
+            
+                  </Box>
+                  {/* Display Uploaded Images */}
+                  
+                  {selectedData[`${title}-${index}`]?.images && selectedData[`${title}-${index}`].images.length > 0 && (
+              <div>
+              <h4>Uploaded Images:</h4>
+              {selectedData[`${title}-${index}`]?.images?.map((image, idx) => (
+                <div key={idx} style={{ display: 'flex', alignItems: 'center', marginBottom: '10px' }}>
+                  {/* Display the image */}
+                  <img 
+                    src={`http://localhost:3000/${image.url}`} 
+                    alt={`Uploaded ${idx}`} 
+                    style={{ width: '100px', height: '100px', marginRight: '10px' }} 
+                  />
+                  
+                  {/* Display the description */}
+                  <div style={{ flexGrow: 1 }}>
+                    <p style={{ margin: 0 }}>{image.description || 'No description provided'}</p>
+                  </div>
+            
+                  {/* Delete button */}
+                  <Button 
+                    variant="outlined" 
+                    color="secondary" 
+                    onClick={() => handleDeleteImage(image, reportSectionDetailId, title, index)}
+            >
+                    Delete
+                  </Button>
+                </div>
+              ))}
+            </div>
+            
+            )}    
+            <TextField
+                    label="YouTube URL (Optional)"
+                    variant="outlined"
+                    fullWidth
+                    value={selectedData[`${title}-${index}`]?.youtubeUrl || ""}
+                    onChange={(e) => {
+                      setSelectedData(prev => ({
+                        ...prev,
+                        [`${title}-${index}`]: {
+                          ...prev[`${title}-${index}`],
+                          youtubeUrl: e.target.value
+                        }
+                      }));
+                    }}
+                    style={{ marginBottom: '20px' }}
+                    placeholder="Enter YouTube video URL"
+                  />
+            
+                  {/* Validate and Display YouTube Video */}
+                  {selectedData[`${title}-${index}`]?.youtubeUrl && (
+                    <Box 
+                      sx={{ 
+                        width: '100%', 
+                        display: 'flex', 
+                        flexDirection: 'column', 
+                        alignItems: 'center',
+                        marginBottom: '20px'
                       }}
                     >
-                      Feedback Discussion
-                    </Button>
-
-      </Box>
-      {/* Display Uploaded Images */}
-      
-      {selectedData[`${title}-${index}`]?.images && selectedData[`${title}-${index}`].images.length > 0 && (
-  <div>
-  <h4>Uploaded Images:</h4>
-  {selectedData[`${title}-${index}`]?.images?.map((image, idx) => (
-    <div key={idx} style={{ display: 'flex', alignItems: 'center', marginBottom: '10px' }}>
-      {/* Display the image */}
-      <img 
-        src={`http://localhost:3000/${image.url}`} 
-        alt={`Uploaded ${idx}`} 
-        style={{ width: '100px', height: '100px', marginRight: '10px' }} 
-      />
-      
-      {/* Display the description */}
-      <div style={{ flexGrow: 1 }}>
-        <p style={{ margin: 0 }}>{image.description || 'No description provided'}</p>
-      </div>
-
-      {/* Delete button */}
-      <Button 
-        variant="outlined" 
-        color="secondary" 
-        onClick={() => handleDeleteImage(image, reportSectionDetailId, title, index)}
->
-        Delete
-      </Button>
-    </div>
-  ))}
-</div>
-
-)}    
- <TextField
-        label="YouTube URL (Optional)"
-        variant="outlined"
-        fullWidth
-        value={selectedData[`${title}-${index}`]?.youtubeUrl || ""}
-        onChange={(e) => {
-          setSelectedData(prev => ({
-            ...prev,
-            [`${title}-${index}`]: {
-              ...prev[`${title}-${index}`],
-              youtubeUrl: e.target.value
-            }
-          }));
-        }}
-        style={{ marginBottom: '20px' }}
-        placeholder="Enter YouTube video URL"
-      />
-
-      {/* Validate and Display YouTube Video */}
-      {selectedData[`${title}-${index}`]?.youtubeUrl && (
-        <Box 
-          sx={{ 
-            width: '100%', 
-            display: 'flex', 
-            flexDirection: 'column', 
-            alignItems: 'center',
-            marginBottom: '20px'
-          }}
-        >
-          <Typography variant="subtitle1">Preview Video</Typography>
-          <iframe
-            width="560"
-            height="315"
-            src={getYouTubeEmbedUrl(selectedData[`${title}-${index}`].youtubeUrl)}
-            title="YouTube video"
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
-        </Box>
-      )}
-  {/* Editable Introduction */}
-      <TextField
-        label="Introduction"
-        variant="outlined"
-        fullWidth
-        multiline
-        rows={4}
-        value={selectedData[`${title}-${index}`]?.intro || ""}
-        onChange={(e) => {
-          setSelectedData(prev => ({
-            ...prev,
-            [`${title}-${index}`]: {
-              ...prev[`${title}-${index}`],
-              intro: e.target.value
-            }
-          }));
-        }}
-        style={{ marginBottom: '20px' }}
-      />
-      {/* Image Upload Section */}
-      {selectedData[`${title}-${index}`] && (
-  <>
-    <input
-      type="file"
-      accept="image/*"
-      multiple
-      onChange={(e) => handleImageChange(title, index, e)}
-    />
-    {selectedImages[`${title}-${index}`]?.map((imgObj, idx) => (
-      <div key={idx}>
-        <img
-          src={URL.createObjectURL(imgObj.file)}
-          alt={`preview-${idx}`}
-          style={{ width: '100px', height: '100px', margin: '5px' }}
-        />
-        <input
-          type="text"
-          placeholder="Enter description"
-          value={imgObj.description}
-          onChange={(e) =>
-            handleDescriptionChange(title, index, idx, e.target.value)
-          }
-        />
-      </div>
-    ))}
-    <Button
-      variant="contained"
-      color="primary"
-      onClick={() => handleUploadImages(title, index)}
-    >
-      Upload Images
-    </Button>
-  </>
-)}
-
-        {/* Display Uploaded Images
-        {selectedImages[`${title}-${index}`] && selectedImages[`${title}-${index}`].length > 0 && (
-            <div>
-                <h4>Selected Images:</h4>
-                {selectedImages[`${title}-${index}`].map((file, idx) => (
-                    <div key={idx}>
-                        <img src={URL.createObjectURL(file)} alt={`preview-${idx}`} style={{ width: '100px', height: '100px', margin: '5px' }} />
-                    </div>
-                ))}
-            </div>
-        )} */}
-      {/* Editable Data Table */}
-      <Paper style={{ width: '100%', overflowX: 'auto', marginBottom: '20px' }}>
-        <Table>
-          <TableHead>
-            <TableRow>
-              {selectedData[`${title}-${index}`]?.data && 
-               selectedData[`${title}-${index}`].data.length > 0 &&
-               Object.keys(selectedData[`${title}-${index}`].data[0]).map((key) => (
-                <TableCell key={key}>{key}</TableCell>
-              ))}
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {selectedData[`${title}-${index}`]?.data?.map((row, rowIndex) => (
-              <TableRow key={rowIndex}>
-                {Object.entries(row).map(([key, value], colIndex) => (
-                  <TableCell key={colIndex}>
-                    <TextField
-                      value={value}
-                      onChange={(e) => {
-                        const newData = [...selectedData[`${title}-${index}`].data];
-                        newData[rowIndex] = {
-                          ...newData[rowIndex],
-                          [key]: e.target.value
-                        };
-                        
-                        setSelectedData(prev => ({
-                          ...prev,
-                          [`${title}-${index}`]: {
-                            ...prev[`${title}-${index}`],
-                            data: newData
-                          }
-                        }));
-                      }}
-                      variant="standard"
-                      fullWidth
+                      <Typography variant="subtitle1">Preview Video</Typography>
+                      <iframe
+                        width="560"
+                        height="315"
+                        src={getYouTubeEmbedUrl(selectedData[`${title}-${index}`].youtubeUrl)}
+                        title="YouTube video"
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </Box>
+                  )}
+              {/* Editable Introduction */}
+                  <TextField
+                    label="Introduction"
+                    variant="outlined"
+                    fullWidth
+                    multiline
+                    rows={4}
+                    value={selectedData[`${title}-${index}`]?.intro || ""}
+                    onChange={(e) => {
+                      setSelectedData(prev => ({
+                        ...prev,
+                        [`${title}-${index}`]: {
+                          ...prev[`${title}-${index}`],
+                          intro: e.target.value
+                        }
+                      }));
+                    }}
+                    style={{ marginBottom: '20px' }}
+                  />
+                  {/* Image Upload Section */}
+                  {selectedData[`${title}-${index}`] && (
+              <>
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  onChange={(e) => handleImageChange(title, index, e)}
+                />
+                {selectedImages[`${title}-${index}`]?.map((imgObj, idx) => (
+                  <div key={idx}>
+                    <img
+                      src={URL.createObjectURL(imgObj.file)}
+                      alt={`preview-${idx}`}
+                      style={{ width: '100px', height: '100px', margin: '5px' }}
                     />
-                  </TableCell>
+                    <input
+                      type="text"
+                      placeholder="Enter description"
+                      value={imgObj.description}
+                      onChange={(e) =>
+                        handleDescriptionChange(title, index, idx, e.target.value)
+                      }
+                    />
+                  </div>
                 ))}
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </Paper>
-
-      {/* Editable Summary */}
-      <TextField
-        label="Summary"
-        variant="outlined"
-        fullWidth
-        multiline
-        rows={4}
-        value={selectedData[`${title}-${index}`]?.summary || ""}
-        onChange={(e) => {
-          setSelectedData(prev => ({
-            ...prev,
-            [`${title}-${index}`]: {
-              ...prev[`${title}-${index}`],
-              summary: e.target.value
-            }
-          }));
-        }}
-      />
-
-      {/* Optional: Graph Rendering */}
-      {selectedData[`${title}-${index}`]?.graphdata && (
-        <div style={{ marginTop: '20px', width: '100%' }}>
-          <Typography variant="h6">
-            {selectedData[`${title}-${index}`].graphdata.config_name}
-          </Typography>
-          {renderGraphInUI(selectedData[`${title}-${index}`].graphdata)}
-        </div>
-      )}
-    </StyledListItem>
-  )
-)}
-
-                  </React.Fragment>
-                ))}
-              </List>
-            </Collapse>
-          </React.Fragment>
-        ))}
-      </List>
-      
-          <ButtonContainer>
-            <StyledButton onClick={handleSubmit}>Generate Report</StyledButton>
-            <button onClick={() => setIsHTMLReport(true)}>Download HTML</button>
-
-            {isHTMLReport && tableOfContents.length > 0 && selectedSections.length > 0 && (
-              <HTMLReport
-                coverImageUrl={coverImageUrl} 
-                tableOfContents={tableOfContents} 
-                sections={selectedSections} 
-              />
+                <Button
+                  variant="contained"
+                  color="primary"
+                  onClick={() => handleUploadImages(title, index)}
+                >
+                  Upload Images
+                </Button>
+              </>
+            )}
+            
+                    {/* Display Uploaded Images
+                    {selectedImages[`${title}-${index}`] && selectedImages[`${title}-${index}`].length > 0 && (
+                        <div>
+                            <h4>Selected Images:</h4>
+                            {selectedImages[`${title}-${index}`].map((file, idx) => (
+                                <div key={idx}>
+                                    <img src={URL.createObjectURL(file)} alt={`preview-${idx}`} style={{ width: '100px', height: '100px', margin: '5px' }} />
+                                </div>
+                            ))}
+                        </div>
+                    )} */}
+                  {/* Editable Data Table */}
+                  <Paper style={{ width: '100%', overflowX: 'auto', marginBottom: '20px' }}>
+                    <Table>
+                      <TableHead>
+                        <TableRow>
+                          {selectedData[`${title}-${index}`]?.data && 
+                          selectedData[`${title}-${index}`].data.length > 0 &&
+                          Object.keys(selectedData[`${title}-${index}`].data[0]).map((key) => (
+                            <TableCell key={key}>{key}</TableCell>
+                          ))}
+                        </TableRow>
+                      </TableHead>
+                      <TableBody>
+                        {selectedData[`${title}-${index}`]?.data?.map((row, rowIndex) => (
+                          <TableRow key={rowIndex}>
+                            {Object.entries(row).map(([key, value], colIndex) => (
+                              <TableCell key={colIndex}>
+                                <TextField
+                                  value={value}
+                                  onChange={(e) => {
+                                    const newData = [...selectedData[`${title}-${index}`].data];
+                                    newData[rowIndex] = {
+                                      ...newData[rowIndex],
+                                      [key]: e.target.value
+                                    };
+                                    
+                                    setSelectedData(prev => ({
+                                      ...prev,
+                                      [`${title}-${index}`]: {
+                                        ...prev[`${title}-${index}`],
+                                        data: newData
+                                      }
+                                    }));
+                                  }}
+                                  variant="standard"
+                                  fullWidth
+                                />
+                              </TableCell>
+                            ))}
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </Paper>
+            
+                  {/* Editable Summary */}
+                  <TextField
+                    label="Summary"
+                    variant="outlined"
+                    fullWidth
+                    multiline
+                    rows={4}
+                    value={selectedData[`${title}-${index}`]?.summary || ""}
+                    onChange={(e) => {
+                      setSelectedData(prev => ({
+                        ...prev,
+                        [`${title}-${index}`]: {
+                          ...prev[`${title}-${index}`],
+                          summary: e.target.value
+                        }
+                      }));
+                    }}
+                  />
+            
+                  {/* Optional: Graph Rendering */}
+                  {selectedData[`${title}-${index}`]?.graphdata && (
+                    <div style={{ marginTop: '20px', width: '100%' }}>
+                      <Typography variant="h6">
+                        {selectedData[`${title}-${index}`].graphdata.config_name}
+                      </Typography>
+                      {renderGraphInUI(selectedData[`${title}-${index}`].graphdata)}
+                    </div>
+                  )}
+                </StyledListItem>
+                )}
+              </>
             )}
 
-            {tableOfContents.length > 0 && selectedSections.length > 0 && !isHTMLReport && (
-              <PDFGenerator 
-                coverImageUrl={coverImageUrl} 
-                tableOfContents={tableOfContents} 
-                sections={selectedSections} 
-                isLoading={isReportLoading}
-                onReportGenerated={() => setIsReportLoading(false)} 
-              />
-            )}
-          </ButtonContainer>
 
-      {isReportLoading && (
-  <Backdrop 
-    sx={{ 
-      color: '#fff', 
-      zIndex: (theme) => theme.zIndex.drawer + 1 
-    }} 
-    open={isReportLoading}
-  >
-    <CircularProgress color="inherit" />
-    <Typography variant="h6" sx={{ ml: 2 }}>
-      Generating Report...
-    </Typography>
-  </Backdrop>
-)}
-      <VersionHistoryModal
-        open={openVersionModal.open}
-        onClose={() => setOpenVersionModal({ 
-          open: false, 
-          sectionTitle: '', 
-          detailTitle: '', 
-          index:'',
-          versions: [],
-          selectedVersion: null // Reset selected version
-        })}
-        sectionTitle={openVersionModal.sectionTitle}
-        detailTitle={openVersionModal.detailTitle}
-        versions={openVersionModal.versions}
-        onSelectVersion={handleSelectVersion} // Pass the function to handle version selection
-        onBringToEditor={handleBringToEditor} // Pass the function to bring selected version to editor
-        selectedVersion={openVersionModal.selectedVersion} // Pass the selected version details
-      />
-      <ToastContainer />
-      </DocumentSection>
-      {/* Chat Section */}
-      {/* <ChatSection showChat={showChat}>
-        <ChatSectionWrapper>
-          
-        </ChatSectionWrapper>
-      </ChatSection> */}
-      {renderSectionChat()}
-    </MainContentWrapper>
-  </Container>
-  );
-};
+                    </React.Fragment>
+                  ))}
+                </List>
+              </Collapse>
+            </React.Fragment>
+          ))}
+        </List>
+        
+            <ButtonContainer>
+              <StyledButton onClick={handleSubmit}>Generate Report</StyledButton>
+              <button onClick={() => setIsHTMLReport(true)}>Download HTML</button>
+
+              {isHTMLReport && tableOfContents.length > 0 && selectedSections.length > 0 && (
+                <HTMLReport
+                  coverImageUrl={coverImageUrl} 
+                  tableOfContents={tableOfContents} 
+                  sections={selectedSections} 
+                />
+              )}
+
+              {tableOfContents.length > 0 && selectedSections.length > 0 && !isHTMLReport && (
+                <PDFGenerator 
+                  coverImageUrl={coverImageUrl} 
+                  tableOfContents={tableOfContents} 
+                  sections={selectedSections} 
+                  isLoading={isReportLoading}
+                  onReportGenerated={() => setIsReportLoading(false)} 
+                />
+              )}
+            </ButtonContainer>
+
+        {isReportLoading && (
+    <Backdrop 
+      sx={{ 
+        color: '#fff', 
+        zIndex: (theme) => theme.zIndex.drawer + 1 
+      }} 
+      open={isReportLoading}
+    >
+      <CircularProgress color="inherit" />
+      <Typography variant="h6" sx={{ ml: 2 }}>
+        Generating Report...
+      </Typography>
+    </Backdrop>
+  )}
+        <VersionHistoryModal
+          open={openVersionModal.open}
+          onClose={() => setOpenVersionModal({ 
+            open: false, 
+            sectionTitle: '', 
+            detailTitle: '', 
+            index:'',
+            versions: [],
+            selectedVersion: null // Reset selected version
+          })}
+          sectionTitle={openVersionModal.sectionTitle}
+          detailTitle={openVersionModal.detailTitle}
+          versions={openVersionModal.versions}
+          onSelectVersion={handleSelectVersion} // Pass the function to handle version selection
+          onBringToEditor={handleBringToEditor} // Pass the function to bring selected version to editor
+          selectedVersion={openVersionModal.selectedVersion} // Pass the selected version details
+        />
+        <ToastContainer />
+        </DocumentSection>
+        {/* Chat Section */}
+        {/* <ChatSection showChat={showChat}>
+          <ChatSectionWrapper>
+            
+          </ChatSectionWrapper>
+        </ChatSection> */}
+        {renderSectionChat()}
+      </MainContentWrapper>
+    </Container>
+    );
+  };
 
 export default Documents;

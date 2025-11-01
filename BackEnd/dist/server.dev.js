@@ -13,7 +13,7 @@ var db = require('./config/db');
 var cron = require('node-cron');
 
 var app = express();
-var PORT = process.env.PORT || 3000;
+var PORT = 3000;
 
 var nodemailer = require('nodemailer');
 
@@ -21,6 +21,7 @@ var moment = require('moment');
 
 var axios = require('axios');
 
+var API_KEY = 'AIzaSyBhdilHwllhr-lkWnn5-nzqnyUUpT_woGg';
 app.use(bodyParser.json());
 app.use(cors());
 app.use(bodyParser.urlencoded({
@@ -70,6 +71,20 @@ var reportRoutes = require('./routes/datareport');
 
 var nondeptRoutes = require("./routes/tablesfornondept");
 
+var expenseRoutes = require('./routes/expense');
+
+var infraRoutes = require('./routes/infra');
+
+var studentformRoutes = require('./routes/studentform');
+
+var studentachievementRoutes = require('./routes/studentachievement');
+
+var facultyRouter = require('./routes/facultyform');
+
+var facuRoutes = require('./routes/facultyachievement');
+
+var facultystdAnalysisRoutes = require('./routes/facultystdAnalysis');
+
 app.use('/auth', authRoutes);
 app.use('/mail', emailRoutes);
 app.use('/tables', tablesRoutes);
@@ -84,6 +99,91 @@ app.use('/db', dbimport);
 app.use('/dashboard', dashboardRoutes);
 app.use("/tablesfornondept", nondeptRoutes);
 app.use('/report', reportRoutes);
+app.use('/api/summary', require('./routes/summary'));
+app.use('/api', expenseRoutes);
+app.use('/infra', infraRoutes);
+app.use('/facultyData', require('./routes/facultyData'));
+app.use('/studentData', require('./routes/studentData'));
+app.use('/studentform', studentformRoutes);
+app.use('/studentAchievements', studentachievementRoutes);
+app.use('/facultyform', facultyRouter);
+app.use('/achievements', facuRoutes);
+app.use('/facultystdAnalysis', facultystdAnalysisRoutes);
+app.post('/translate', function _callee(req, res) {
+  var _req$body, text, targetLanguage, response;
+
+  return regeneratorRuntime.async(function _callee$(_context) {
+    while (1) {
+      switch (_context.prev = _context.next) {
+        case 0:
+          _req$body = req.body, text = _req$body.text, targetLanguage = _req$body.targetLanguage;
+
+          if (!(!text || !targetLanguage)) {
+            _context.next = 3;
+            break;
+          }
+
+          return _context.abrupt("return", res.status(400).json({
+            error: 'Text and target language are required'
+          }));
+
+        case 3:
+          _context.prev = 3;
+          _context.next = 6;
+          return regeneratorRuntime.awrap(axios.post("https://translation.googleapis.com/language/translate/v2", {}, {
+            params: {
+              q: text,
+              target: targetLanguage,
+              key: API_KEY
+            }
+          }));
+
+        case 6:
+          response = _context.sent;
+          res.json(response.data);
+          _context.next = 14;
+          break;
+
+        case 10:
+          _context.prev = 10;
+          _context.t0 = _context["catch"](3);
+          console.error(_context.t0);
+          res.status(500).json({
+            error: 'Error translating text'
+          });
+
+        case 14:
+        case "end":
+          return _context.stop();
+      }
+    }
+  }, null, null, [[3, 10]]);
+});
+app.get("/api/records", function (req, res) {
+  var query = "SELECT * FROM student_achievements WHERE validate = false";
+  db.query(query, function (err, results) {
+    if (err) return res.status(500).send(err);
+    res.json(results);
+  });
+}); // Approve record
+
+app.put("/api/records/:id/approve", function (req, res) {
+  var id = req.params.id;
+  var query = "UPDATE student_achievements SET validate = true WHERE id = ?";
+  db.query(query, [id], function (err, results) {
+    if (err) return res.status(500).send(err);
+    res.send("Record approved");
+  });
+}); // Decline record
+
+app["delete"]("/api/records/:id", function (req, res) {
+  var id = req.params.id;
+  var query = "DELETE FROM student_achievements WHERE id = ?";
+  db.query(query, [id], function (err, results) {
+    if (err) return res.status(500).send(err);
+    res.send("Record declined");
+  });
+});
 cron.schedule('0 0 * * *', function () {
   console.log('Cron job triggered every minute.');
   var resetQuery = "\n    UPDATE membercount\n    SET \n      todayabsentcount_year_I = 0,\n      todayabsentcount_year_II = 0,\n      todayabsentcount_year_III = 0,\n      todayabsentcount_year_IV = 0,\n      todayabsentcount_staff = 0,\n      hostellercount_year_I=0,\n      hostellercount_year_II=0,\n      hostellercount_year_III=0,\n      hostellercount_year_IV=0;\n  ";

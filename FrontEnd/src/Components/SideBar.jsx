@@ -6,6 +6,7 @@ import dashboard from '../assets/dashboard.png';
 import mail from '../assets/mail.png';
 import others from '../assets/others.png';
 import chat from '../assets/chat.png';
+import report from '../assets/report.png'
 import { getTokenData } from "../Pages/authUtils";
 
 // Styled Components
@@ -211,7 +212,16 @@ const Sidebar = () => {
               Chat
             </SidebarLink>
           </SidebarItem>
-          
+          <SidebarItem className={isActive('/dashboard/reports')}>
+            <SidebarLink 
+              to="/dashboard/reports" 
+              className={isActive('/dashboard/reports') ? 'active' : ''} 
+              onClick={handleLinkClick}
+            >
+              <SidebarImage src={report} width="40px" height="40px" alt="chat" />
+              Report
+            </SidebarLink>
+          </SidebarItem>
         </SidebarList>
       </SidebarContainer>
     </Container>

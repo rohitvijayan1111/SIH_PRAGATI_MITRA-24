@@ -1,5 +1,9 @@
 "use strict";
 
+function _toArray(arr) { return _arrayWithHoles(arr) || _iterableToArray(arr) || _nonIterableRest(); }
+
+function _iterableToArray(iter) { if (Symbol.iterator in Object(iter) || Object.prototype.toString.call(iter) === "[object Arguments]") return Array.from(iter); }
+
 function _slicedToArray(arr, i) { return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _nonIterableRest(); }
 
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance"); }
@@ -420,22 +424,83 @@ router.post('/creategraph', function _callee2(req, res) {
   }, null, null, [[0, 11]]);
 });
 var COLORS = ["#8884d8", "#82ca9d", "#ffc658", "#ff8042", "#8dd1e1", "#d0ed57", "#a4de6c", "#d88884", "#c658ff", "#42aaff", "#ff6b6b", "#d6a4e1", "#83d3a2", "#82a3d8", "#c9aaf9"];
+
+var formatGraphData = function formatGraphData(graphResults, type) {
+  if (graphResults.length === 0) return []; // Check if result has multiple value columns
+
+  var keys = Object.keys(graphResults[0]);
+
+  if (type != "pie" && type != "line" && keys.length > 1) {
+    // Multi-value data transformation
+    return graphResults.map(function (item) {
+      var _keys = _toArray(keys),
+          name = _keys[0],
+          valueKeys = _keys.slice(1);
+
+      var values = {};
+      valueKeys.forEach(function (key) {
+        values[key] = item[key];
+      });
+      return {
+        name: item[name],
+        values: values
+      };
+    });
+  } // Fallback to single-value format
+
+
+  return graphResults.map(function (item) {
+    var values = Object.values(item);
+    return {
+      name: values[0],
+      value: values[1]
+    };
+  });
+};
+
 router.get('/getgraphs/:userId', function _callee4(req, res) {
-  var userId, graphs, graphData;
+  var userId, createAbbreviation, graphs, graphData;
   return regeneratorRuntime.async(function _callee4$(_context4) {
     while (1) {
       switch (_context4.prev = _context4.next) {
         case 0:
-          userId = req.params.userId;
-          _context4.prev = 1;
-          _context4.next = 4;
+          userId = req.params.userId; // Abbreviation helper function
+
+          createAbbreviation = function createAbbreviation(name) {
+            // If name is 10 characters or less, return as is
+            if (name.length <= 10) return {
+              abbreviated: name,
+              fullName: name
+            }; // For longer names, create an abbreviation
+
+            var words = name.split(/\s+/); // If single word, take first 3 letters and add ellipsis
+
+            if (words.length === 1) {
+              return {
+                abbreviated: name.substring(0, 3) + '...',
+                fullName: name
+              };
+            } // For multiple words, take first letter of each word
+
+
+            var abbreviated = words.map(function (word) {
+              return word[0].toUpperCase();
+            }).join('');
+            return {
+              abbreviated: abbreviated,
+              fullName: name
+            };
+          };
+
+          _context4.prev = 2;
+          _context4.next = 5;
           return regeneratorRuntime.awrap(query('SELECT * FROM user_graphs WHERE user_id = ?', [userId]));
 
-        case 4:
+        case 5:
           graphs = _context4.sent;
-          _context4.next = 7;
+          _context4.next = 8;
           return regeneratorRuntime.awrap(Promise.all(graphs.map(function _callee3(graph) {
-            var sqlQuery, result, colorSettings, transformedData;
+            var sqlQuery, result, colorSettings, namedColorMap, transformedData;
             return regeneratorRuntime.async(function _callee3$(_context3) {
               while (1) {
                 switch (_context3.prev = _context3.next) {
@@ -446,34 +511,37 @@ router.get('/getgraphs/:userId', function _callee4(req, res) {
 
                   case 3:
                     result = _context3.sent;
-                    // Generate color settings for the graph (optional, based on your current logic)
                     colorSettings = {};
+                    namedColorMap = {};
                     result[0] && Object.keys(result[0]).forEach(function (key, index) {
-                      if (key !== 'name') colorSettings[key] = COLORS[index % COLORS.length];
-                    }); // Transform the data into { name, value } format
-
-                    transformedData = result.map(function (item) {
-                      var keys = Object.keys(item); // Assuming the first key is the group-by column (e.g., department)
-
-                      var name = item[keys[0]]; // The first column in the result, like 'department'
-                      // The second key will be the aggregate value (e.g., id_count)
-
-                      var value = item[keys[1]]; // The second column in the result, like 'id_count'
-
-                      return {
-                        name: name,
-                        value: value
-                      };
+                      if (key !== 'name') {
+                        colorSettings[key] = COLORS[index % COLORS.length];
+                      }
                     });
+                    transformedData = formatGraphData(result, graph.graph_type).map(function (item) {
+                      // Add abbreviation for name if it's longer than 10 characters
+                      if (item.name && item.name.length > 10) {
+                        var _createAbbreviation = createAbbreviation(item.name),
+                            abbreviated = _createAbbreviation.abbreviated,
+                            fullName = _createAbbreviation.fullName;
+
+                        item.abbreviated = abbreviated;
+                        namedColorMap[abbreviated] = colorSettings[item.name] || COLORS[0];
+                      }
+
+                      return item;
+                    });
+                    console.log(transformedData);
                     return _context3.abrupt("return", {
                       config_name: graph.config_name,
                       graph_type: graph.graph_type,
                       data: transformedData,
-                      // Pass the transformed data
-                      colorSettings: colorSettings
+                      colorSettings: colorSettings,
+                      namedColorMap: namedColorMap // Add this for abbreviation color mapping
+
                     });
 
-                  case 8:
+                  case 10:
                   case "end":
                     return _context3.stop();
                 }
@@ -481,30 +549,30 @@ router.get('/getgraphs/:userId', function _callee4(req, res) {
             });
           })));
 
-        case 7:
+        case 8:
           graphData = _context4.sent;
           res.json({
             success: true,
             graphs: graphData
           });
-          _context4.next = 15;
+          _context4.next = 16;
           break;
 
-        case 11:
-          _context4.prev = 11;
-          _context4.t0 = _context4["catch"](1);
+        case 12:
+          _context4.prev = 12;
+          _context4.t0 = _context4["catch"](2);
           console.error("Error fetching user graphs:", _context4.t0);
           res.status(500).json({
             success: false,
             error: "Error fetching graphs"
           });
 
-        case 15:
+        case 16:
         case "end":
           return _context4.stop();
       }
     }
-  }, null, null, [[1, 11]]);
+  }, null, null, [[2, 12]]);
 });
 router.post('/generate-graph-config', function _callee5(req, res) {
   var _req$body2, userPrompt, tableStructures, selectedTables, userId, fallbackConfigGeneration, _i2, _fallbackConfigGenera, configGenerator, config;

@@ -8,6 +8,212 @@ import CustomBar from './CustomBar';
 import CustomPie from './CustomPie';
 import { Link, Navigate } from 'react-router-dom'; 
 import { getTokenData } from './authUtils';
+import { Bar, Pie, Line } from 'react-chartjs-2';
+import Chart from 'chart.js/auto'; 
+import 'chartjs-plugin-datalabels';
+import ChartDataLabels from 'chartjs-plugin-datalabels';
+Chart.register(ChartDataLabels);
+
+const generateAbbreviation = (name) => {
+  return name
+    .split(' ')
+    .map(word => word.charAt(0).toUpperCase())
+    .join('');
+};
+const renderGraphInUI = (graph) => {
+  const ChartWrapper = ({ children }) => (
+    <div style={{ 
+      width: '100%', 
+      height: window.innerWidth < 768 ? '300px' : '400px',
+      position: 'relative' 
+    }}>
+      {children}
+    </div>
+  );
+
+  let chartData, options;
+
+  switch (graph.graph_type) {
+    case 'line':
+      chartData = {
+        labels: graph.data.map(item => item.abbreviated || item.name),
+        datasets: [{
+          label: graph.title || 'Line Chart',
+          data: graph.data.map(item => item.value),
+          borderColor: getColorForDataset(0),
+          backgroundColor: getColorForDataset(0, 1),
+          fill: false,
+          tension: 0.1
+        }]
+      };
+
+      options = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'top' },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                const dataIndex = context.dataIndex;
+                const fullName = graph.data[dataIndex].name;
+                const label = context.dataset.label || '';
+                const value = context.parsed.y || '';
+                return `${fullName}: ${value}`;
+              },
+              title: function(context) {
+                const dataIndex = context[0].dataIndex;
+                return graph.data[dataIndex].name;
+              }
+            }
+          }
+        },
+        scales: {
+          x: { title: { display: true, text: 'Categories' } },
+          y: { title: { display: true, text: 'Values' } }
+        }
+      };
+
+      return (
+        <ChartWrapper>
+          <Line data={chartData} options={options} />
+        </ChartWrapper>
+      );
+
+    case 'pie':
+      const totalValue = graph.data.reduce((sum, item) => sum + item.value, 0);
+      chartData = {
+        labels: graph.data.map(item => item.abbreviated || item.name),
+        datasets: [{
+          data: graph.data.map(item => item.value),
+          backgroundColor: graph.data.map((_, index) => getColorForDataset(index)),
+          borderColor: graph.data.map((_, index) => getColorForDataset(index, 1)),
+          borderWidth: 1
+        }]
+      };
+
+      options = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'right' },
+          tooltip: {
+            callbacks: {
+              label: function(context) {
+                const dataIndex = context.dataIndex;
+                const fullName = graph.data[dataIndex].name;
+                const value = context.parsed || '';
+                const percentage = ((graph.data[dataIndex].value / totalValue) * 100).toFixed(1) + '%';
+                return `${fullName}: ${percentage}`;
+              }
+            },
+          },
+          datalabels: {
+            color: 'white',
+            font: { weight: 'bold', size: 12 },
+            formatter: (value, context) => {
+              const percentage = ((value / totalValue) * 100).toFixed(1) + '%';
+              return percentage;
+            },
+            anchor: 'center',
+            align: 'center',
+            display: (context) => {
+              const percentage = ((context.dataset.data[context.dataIndex] / totalValue) * 100);
+              return percentage > 3;
+            }
+          }
+        }
+      };
+
+      return (
+        <ChartWrapper>
+          <Pie data={chartData} options={options} plugins={[ChartDataLabels]} />
+        </ChartWrapper>
+      );
+
+    case 'bar':
+      if (graph.data.length > 0 && graph.data[0].values) {
+        chartData = {
+          labels: graph.data.map(item => item.abbreviated || item.name),
+          datasets: Object.keys(graph.data[0].values).map((key, index) => ({
+            label: key,
+            data: graph.data.map(item => item.values[key]),
+            backgroundColor: getColorForDataset(index),
+            borderColor: getColorForDataset(index, 1),
+            borderWidth: 1,
+          }))
+        };
+
+        options = {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            title: { display: true, text: graph.title || 'Stacked Bar Chart' },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  const datasetLabel = context.dataset.label;
+                  const dataIndex = context.dataIndex;
+                  const fullName = graph.data[dataIndex].name;
+                  const value = context.parsed.y;
+                  return `${datasetLabel} (${fullName}): ${value}`;
+                },
+                title: function(context) {
+                  return graph.data[context[0].dataIndex].name;
+                }
+              }
+            },
+            legend: {
+              labels: {
+                font: {
+                  size: (context) => {
+                    const screenWidth = window.innerWidth;
+                    return screenWidth < 768 ? 10 : 14;
+                  }
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              stacked: true,
+              ticks: {
+                autoSkip: true,
+                maxRotation: 45,
+                font: {
+                  size: (context) => {
+                    const screenWidth = window.innerWidth;
+                    return screenWidth < 768 ? 8 : 12;
+                  }
+                }
+              }
+            },
+            y: {
+              stacked: true,
+              ticks: {
+                font: {
+                  size: (context) => {
+                    const screenWidth = window.innerWidth;
+                    return screenWidth < 768 ? 8 : 12;
+                  }
+                }
+              }
+            }
+          }
+        };
+
+        return (
+          <ChartWrapper>
+            <Bar data={chartData} options={options} />
+          </ChartWrapper>
+        );
+      }
+      break;
+
+    default:
+      return <p>Unsupported graph type: {graph.graph_type}</p>;
+  }
+};
 
 const DashboardContainer = styled.div`
   display: flex;
@@ -90,7 +296,27 @@ const CuteButton = styled.button`
     transform: translateY(0);
   }
 `;
-
+const getColorForDataset = (index, alpha = 0.9) => {
+  const COLORS = [
+    "#FF6666",
+    "#FFB366",
+    "#FF9933",
+    "#80E6B3",
+    "#66CCCC",
+    "#9999FF",
+    "#FF66FF",
+    "#66FF66",
+    "#FFB300",
+    "#FF80AA"
+  ];
+  const colors = COLORS.map(color => {
+    const [r, g, b] = color
+      .match(/\w\w/g) // Extract hexadecimal components
+      .map(hex => parseInt(hex, 16)); // Convert to RGB values
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  });
+  return colors[index % colors.length];
+};
 function DashBoard_hod() {
   const tokenData = getTokenData();
   if (!tokenData) {
@@ -112,7 +338,7 @@ function DashBoard_hod() {
 
   const fetchAcademicYears = async () => {
     try {
-      const response = await axios.post(`${import.meta.env.VITE_SIH_PRAGATI_MITRA_URL}/graphs/academicyear`);
+      const response = await axios.post("http://localhost:3000/graphs/academicyear");
       const years = response.data;
       setAcademicYears(years);
       const defaultYear = years[years.length - 1];
@@ -127,7 +353,7 @@ function DashBoard_hod() {
 
   const fetchCustomGraphs = async (userId) => {
     try {
-      const response = await axios.get(`${import.meta.env.VITE_SIH_PRAGATI_MITRA_URL}/dashboard/getgraphs/${userId}`);
+      const response = await axios.get(`http://localhost:3000/dashboard/getgraphs/${userId}`);
       setCustomGraphs(response.data.graphs);
     } catch (error) {
       console.error("Error fetching custom graphs:", error);
@@ -143,7 +369,7 @@ function DashBoard_hod() {
 
   const fetchStudentData = async (year) => {
     try {
-      const response = await axios.post(`${import.meta.env.VITE_SIH_PRAGATI_MITRA_URL}/graphs/studentsgraph`, { dept: department, academic_year: year });
+      const response = await axios.post("http://localhost:3000/graphs/studentsgraph", { dept: department, academic_year: year });
       setStudentDetails(transformData(response.data));
     } catch (error) {
       console.error('Error fetching student data:', error);
@@ -158,7 +384,7 @@ function DashBoard_hod() {
 
   const fetchStaffData = async () => {
     try {
-      const response = await axios.post(`${import.meta.env.VITE_SIH_PRAGATI_MITRA_URL}/graphs/staffgraph`, { dept: department });
+      const response = await axios.post("http://localhost:3000/graphs/staffgraph", { dept: department });
       setFacultyDetails(transformStaffData(response.data));
     } catch (error) {
       console.error('Error fetching staff data:', error);
@@ -173,7 +399,7 @@ function DashBoard_hod() {
 
   const fetchStudentyrsData = async (year) => {
     try {
-      const response = await axios.post(`${import.meta.env.VITE_SIH_PRAGATI_MITRA_URL}/graphs/studentsyrsgraph`, { dept: department, academic_year: year });
+      const response = await axios.post("http://localhost:3000/graphs/studentsyrsgraph", { dept: department, academic_year: year });
       setStudentYrsDetails(transformYrsData(response.data));
     } catch (error) {
       console.error('Error fetching student data:', error);
@@ -227,7 +453,7 @@ function DashBoard_hod() {
         {customGraphs.map((graph, index) => (
           <GridItem key={index}>
             <Title>{graph.config_name}</Title>
-            {renderGraph(graph)}
+            {renderGraphInUI(graph)}
           </GridItem>
         ))}
       </GridContainer>
