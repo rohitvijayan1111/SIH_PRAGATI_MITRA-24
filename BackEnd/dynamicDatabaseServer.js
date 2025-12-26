@@ -38,7 +38,7 @@ app.post('/api/select-database', (req, res) => {
   dbConnection = mysql.createConnection({
     host: 'localhost',
     user: 'root',
-    password: '1207',
+    password: 'pass123',
     database: dbName,
   });
 
